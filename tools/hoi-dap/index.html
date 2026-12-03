@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hỏi đáp – Câu hỏi thường gặp · Zatan Gaming</title>
+<meta name="description" content="Tổng hợp các câu hỏi viewer hay hỏi: tân thủ, Thiên Phú, tài nguyên… Tra cứu nhanh, không cần chờ trả lời.">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css?v=11">
+<link rel="stylesheet" href="css/hoi-dap.css?v=1">
+</head>
+<body class="z-home">
+<div class="z-bgfx"></div>
+<div id="z-nav" data-root="../../" data-active="hoi-dap"></div>
+
+<main class="z-wrap faq-page">
+  <section class="faq-hero">
+    <span class="z-kicker">Hỏi đáp</span>
+    <h1>Câu hỏi thường gặp</h1>
+    <p>Những câu viewer hay hỏi nhất, được Zatan tổng hợp lại. Gõ từ khoá để tìm nhanh, không cần dấu cũng được.</p>
+    <label class="faq-search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Ví dụ: mở nhánh, xu tối đa, tân thủ…" autocomplete="off">
+      <kbd>/</kbd>
+    </label>
+    <div class="faq-cats" id="cats"></div>
+  </section>
+
+  <section class="faq-list" id="list"></section>
+
+  <section class="faq-ask">
+    <div>
+      <h3>Không tìm thấy câu trả lời?</h3>
+      <p>Nhắn trực tiếp cho Zatan. Câu nào được hỏi nhiều sẽ được bổ sung vào đây.</p>
+    </div>
+    <div class="z-cta">
+      <a class="z-btn zalo" data-link="zalo">Hỏi qua Zalo</a>
+      <a class="z-btn yt" data-link="youtube">Bình luận trên YouTube</a>
+    </div>
+  </section>
+  <p class="faq-updated" id="updated"></p>
+</main>
+
+<footer class="z-footer"><div class="z-wrap"><span>© <span data-year></span> Zatan Gaming</span></div></footer>
+<div class="faq-toast" id="toast"></div>
+
+<script src="../../assets/js/site.js?v=10"></script>
+<script src="data/faq-data.js?v=1"></script>
+<script src="js/faq-render.js?v=1"></script>
+<script src="js/faq.js?v=1"></script>
+</body>
+</html>

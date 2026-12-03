@@ -1,0 +1,5 @@
+# Cấu hình riêng trên máy – không đưa lên web
+.claude/
+Thumbs.db
+desktop.ini
+.DS_Store

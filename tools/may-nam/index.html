@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Máy Nấm – Lịch vật phẩm theo tuần · Zatan Gaming</title>
+<meta name="description" content="Lịch event Máy Nấm: 16 tuần khởi đầu, chu kỳ 12 tuần lặp lại và bộ sưu tập vật phẩm kèm kỹ năng, hiệu ứng sở hữu.">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css?v=11">
+<link rel="stylesheet" href="css/may-nam.css?v=14">
+</head>
+<body class="z-home mn-body">
+<div class="z-bgfx"></div>
+<div id="z-nav" data-root="../../" data-active="may-nam"></div>
+
+<main class="mn">
+  <!-- Mở đầu -->
+  <section class="mn-hero">
+    <div class="mn-orb a"></div><div class="mn-orb b"></div>
+    <p class="mn-kick">Lịch sự kiện</p>
+    <h1>Máy <em>Nấm</em></h1>
+    <p class="mn-lead">Toàn bộ vật phẩm của Máy Nấm theo từng tuần: 16 tuần khởi đầu, sau đó là vòng lặp 12 tuần. Chạm vào vật phẩm để xem kỹ năng và hiệu ứng sở hữu.</p>
+    <div class="mn-stats" id="stats"></div>
+    <nav class="mn-seg" aria-label="Đi tới">
+      <a href="#khoi-dau">16 tuần khởi đầu</a><a href="#chu-ky">Chu kỳ lặp</a><a href="#bo-suu-tap">Bộ sưu tập</a>
+    </nav>
+  </section>
+
+  <!-- 01 · 16 tuần đầu -->
+  <section class="mn-sec reveal" id="khoi-dau">
+    <header class="mn-sec-h">
+      <span class="mn-idx">01</span>
+      <div><h2>16 tuần khởi đầu</h2><p>Chỉ diễn ra một lần. Tuần có vật phẩm nổi bật được làm nổi bật riêng.</p></div>
+    </header>
+    <div class="mn-weeks" id="intro"></div>
+  </section>
+
+  <!-- 02 · Chu kỳ -->
+  <section class="mn-sec reveal" id="chu-ky">
+    <header class="mn-sec-h">
+      <span class="mn-idx">02</span>
+      <div><h2>Chu kỳ lặp từ tuần 17</h2><p>12 tuần nối tiếp nhau rồi quay lại từ đầu. Chọn một tuần trên vòng để xem vật phẩm.</p></div>
+    </header>
+    <div class="mn-cycle">
+      <div class="mn-ring-wrap"><div class="mn-ring" id="ring"></div></div>
+      <div class="mn-detail" id="detail"></div>
+    </div>
+  </section>
+
+  <!-- 03 · Bộ sưu tập -->
+  <section class="mn-sec reveal" id="bo-suu-tap">
+    <header class="mn-sec-h">
+      <span class="mn-idx">03</span>
+      <div><h2>Bộ sưu tập</h2><p>Tất cả vật phẩm của Máy Nấm. Chọn một vật phẩm để xem chi tiết và đánh dấu các tuần có nó.</p></div>
+    </header>
+    <div class="mn-types" id="types"></div>
+    <div class="mn-gallery" id="gallery"></div>
+  </section>
+</main>
+
+<!-- Thanh "đang đánh dấu" -->
+<div class="mn-mark" id="mark" hidden></div>
+
+<!-- Ngăn chi tiết vật phẩm -->
+<div class="mn-drawer" id="drawer" aria-hidden="true">
+  <div class="mn-dr-bg" data-close></div>
+  <aside class="mn-dr" role="dialog" aria-modal="true" aria-label="Thông tin vật phẩm" id="dr"></aside>
+</div>
+
+<footer class="z-footer"><div class="z-wrap"><span>© <span data-year></span> Zatan Gaming</span></div></footer>
+
+<script src="../../assets/js/site.js?v=10"></script>
+<script src="js/data.js?v=10"></script>
+<script src="js/app.js?v=12"></script>
+</body>
+</html>

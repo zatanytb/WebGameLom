@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mô phỏng Thiên Phú – Tính Xu Lông Vũ Thần · Zatan Gaming</title>
+<meta name="description" content="Mô phỏng bảng Thiên Phú, tính chính xác Xu Lông Vũ Thần và chia sẻ build bằng link.">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css?v=11">
+<link rel="stylesheet" href="css/thien-phu.css?v=5">
+</head>
+<body class="tool-page">
+<!-- Menu chung của Zatan Gaming (vẽ bởi assets/js/site.js) -->
+<div id="z-nav" data-root="../../" data-active="thien-phu"></div>
+<header class="appbar">
+  <div class="brand">
+    <div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 2l2.6 6.4L21 11l-6.4 2.6L12 20l-2.6-6.4L3 11l6.4-2.6z"/></svg></div>
+    <div><h1>Thiên Phú</h1><p>Mô phỏng nâng cấp · tính Xu Lông Vũ Thần</p></div>
+  </div>
+  <!-- Chọn phương án (vẽ bởi renderPlans trong app.js) -->
+  <div class="plans" id="plans"></div>
+  <div class="actions">
+    <button class="btn share" id="shareBtn" title="Tạo link chia sẻ build đang xem"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Chia sẻ build</button>  </div>
+</header>
+<section class="stats" id="xubar"></section>
+<div id="board">
+  <!-- 4 tab hệ nổi ngay trên bảng cây cho dễ chuyển -->
+  <nav class="tabs floating" id="tabs"></nav>
+  <div class="toolbar">
+    <div class="chip panel">Lv5 UP<button class="toggle" id="lv5" title="Mỗi lần nâng/giảm 5 cấp"></button></div>
+    <button class="btn sm danger" id="resetTab"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Cài lại thiên phú</button>
+  </div>
+  <div class="zoombtns panel"><button id="zin" title="Phóng to">＋</button><button id="zout" title="Thu nhỏ">－</button><button id="zfit" title="Vừa khung">⤢</button></div>
+  <svg id="svg" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div class="pop" id="pop"></div>
+  <div class="hint panel"><span><b>Click</b> tăng cấp</span><span><b>Chuột phải</b> giảm cấp</span><span><b>Kéo</b> di chuyển</span><span><b>Cuộn</b> phóng to</span></div>
+  <div class="legend panel">
+    <span><i style="background:#ff4d5e;box-shadow:0 0 8px #ff4d5e"></i>Có thể nâng</span>
+    <span><i style="background:#fff"></i>Đã nâng</span>
+    <span><i style="background:#3a4577"></i>Chưa mở</span>
+  </div>
+</div>
+
+<div class="modal" id="cfgModal"><div class="box" id="cfgBox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="../../assets/js/site.js?v=10"></script>
+<script src="js/data.js?v=5"></script>
+<script src="js/app.js?v=6"></script>
+</body>
+</html>

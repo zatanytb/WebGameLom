@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Soạn Hỏi đáp · Zatan Gaming</title>
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css?v=11">
+<link rel="stylesheet" href="css/hoi-dap.css?v=1">
+</head>
+<body class="z-home">
+<div class="z-bgfx"></div>
+<div id="z-nav" data-root="../../" data-active="hoi-dap"></div>
+
+<main class="z-wrap ed-page">
+  <div class="ed-banner">
+    <span style="font-size:22px">🔒</span>
+    <div><b>Trang soạn thảo dành riêng cho chủ kênh.</b> Trang này không có trong menu và không tự đăng gì lên web.
+      Người khác có mở được thì cũng không sửa được web thật. Cách đăng câu hỏi:
+      <ol>
+        <li>Thêm / sửa câu hỏi ở dưới. Bản nháp được tự lưu trên trình duyệt này.</li>
+        <li>Bấm <b>Lưu vào file</b> rồi chọn file <code>tools/hoi-dap/data/faq-data.js</code> (hoặc <b>Tải file</b> rồi chép đè vào đó).</li>
+        <li>Đưa thay đổi lên web (đẩy lên GitHub). Mọi người sẽ thấy câu hỏi mới.</li>
+      </ol></div>
+  </div>
+
+  <div class="ed-top">
+    <h1>✍️ Soạn Hỏi đáp</h1>
+    <span class="ed-dirty" id="dirty"></span>
+    <a class="ed-btn" href="index.html" target="_blank">👁 Xem trang Hỏi đáp</a>
+    <button class="ed-btn" id="copyCode">⎘ Sao chép mã</button>
+    <button class="ed-btn" id="download">⬇ Tải file</button>
+    <button class="ed-btn green" id="saveFile">💾 Lưu vào file</button>
+  </div>
+
+  <div class="ed-grid">
+    <aside class="ed-panel">
+      <div class="ed-h">Câu hỏi <button class="ed-btn gold sm" id="add">＋ Câu hỏi mới</button></div>
+      <div class="ed-list" id="elist"></div>
+      <div class="ed-h" style="margin-top:18px">Danh mục <button class="ed-btn sm" id="addCat">＋ Thêm</button></div>
+      <div class="ed-cats" id="ecats"></div>
+      <div style="margin-top:16px"><button class="ed-btn danger sm" id="discard">↺ Bỏ bản nháp, tải lại từ file</button></div>
+    </aside>
+
+    <section class="ed-panel">
+      <div class="ed-form" id="form"></div>
+    </section>
+  </div>
+</main>
+<div class="faq-toast" id="toast"></div>
+
+<script src="../../assets/js/site.js?v=10"></script>
+<script src="data/faq-data.js?v=1"></script>
+<script src="js/faq-render.js?v=1"></script>
+<script src="js/editor.js?v=3"></script>
+</body>
+</html>
