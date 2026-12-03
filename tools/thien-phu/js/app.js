@@ -250,7 +250,7 @@ function renderXu(){
 }
 
 /* ================== POPUP Ô THIÊN PHÚ ================== */
-const pop=document.getElementById('pop');
+const pop=document.getElementById('pop'), popBg=document.getElementById('popBg');
 let pinned=null, hovered=null;
 const num = v=> String(+v.toFixed(4));
 // số lần hiệu ứng được cộng khi ô ở cấp L
@@ -274,6 +274,7 @@ function badge(k){
 }
 function renderPop(){
   const k=pinned||hovered;
+  popBg.classList.toggle('show', !!pinned && !!k && parseK(k)[0]===st.tab);
   if(!k || parseK(k)[0]!==st.tab){ pop.classList.remove('show'); return; }
   const c=lvl(k), m=maxOf(k), step=Math.min(st.lv5?5:1, m-c), nxt=c+step;
   const open=unlocked(k), left=st.budget-spentAll(), need=cost(k,c,nxt);
@@ -316,11 +317,20 @@ function renderPop(){
   if(pinned) pop.querySelector('#popX').onclick=()=>{ pinned=null; render(); };
   placePop();
 }
+const SHEET=matchMedia('(max-width:760px)');
+// Nền tối phía sau bảng thông tin (chỉ hiện trên điện thoại): chạm ra ngoài để đóng
+popBg.addEventListener('click',()=>{ pinned=null; render(); });
+SHEET.addEventListener?.('change',()=>placePop());
 function placePop(){
   const k=pinned||hovered; if(!k || !pop.classList.contains('show')) return;
   const g=svg.querySelector(`.node[data-k="${k}"] .core`); if(!g) return;
   const nr=g.getBoundingClientRect(), br=board.getBoundingClientRect();
   const pw=pop.offsetWidth, ph=pop.offsetHeight;
+  if(SHEET.matches){
+    // Điện thoại: bảng thông tin nổi to giữa màn hình (CSS lo vị trí)
+    pop.style.left=pop.style.top='';
+    return;
+  }
   let x=nr.right-br.left+12, y=nr.top-br.top+nr.height/2-ph/2;
   if(x+pw>br.width-8) x=nr.left-br.left-pw-12;
   pop.style.left=clamp(x,8,Math.max(8,br.width-pw-8))+'px';
@@ -332,15 +342,32 @@ svg.addEventListener('pointerleave',()=>{ hovered=null; if(!pinned) renderPop();
 document.addEventListener('keydown',e=>{ if(e.key==='Escape' && pinned){ pinned=null; render(); } });
 
 /* ================== KÉO / ZOOM / CLICK ================== */
-let drag=null;
+let drag=null, pinch=null;
+const touches=new Map();   // các ngón tay đang chạm (để chụm 2 ngón phóng to/thu nhỏ trên điện thoại)
+const pinchInfo=()=>{ const [a,b]=[...touches.values()]; return {d:Math.hypot(a.x-b.x,a.y-b.y)||1, x:(a.x+b.x)/2, y:(a.y+b.y)/2}; };
 svg.addEventListener('pointerdown',e=>{ if(e.button!==0) return;
-  drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y,moved:false,node:e.target.closest('.node')}; svg.setPointerCapture(e.pointerId); });
-svg.addEventListener('pointermove',e=>{ if(!drag) return;
+  touches.set(e.pointerId,{x:e.clientX,y:e.clientY}); try{ svg.setPointerCapture(e.pointerId); }catch(_){}
+  if(touches.size===2){ drag=null; pinch=pinchInfo(); svg.classList.remove('panning'); return; }
+  if(touches.size>2) return;
+  drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y,moved:false,node:e.target.closest('.node')}; });
+svg.addEventListener('pointermove',e=>{
+  if(touches.has(e.pointerId)) touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pinch && touches.size>=2){ const p=pinchInfo(), s=scale();
+    view.x-=(p.x-pinch.x)*s; view.y-=(p.y-pinch.y)*s;          // kéo theo tâm 2 ngón
+    zoom(pinch.d/p.d,p.x,p.y); pinch=p; return; }
+  if(!drag) return;
   const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
-  if(!drag.moved && Math.hypot(dx,dy)<5) return;
+  if(!drag.moved && Math.hypot(dx,dy)<(e.pointerType==='touch'?10:5)) return;
   drag.moved=true; svg.classList.add('panning');
   const s=scale(); view.x=drag.vx-dx*s; view.y=drag.vy-dy*s; applyView(); });
-svg.addEventListener('pointerup',()=>{ if(!drag) return; svg.classList.remove('panning');
+const endTouch=e=>{ touches.delete(e.pointerId); if(touches.size<2) pinch=null; };
+svg.addEventListener('pointercancel',e=>{ endTouch(e); drag=null; svg.classList.remove('panning'); });
+// Chặn Safari/Chrome trên điện thoại tự phóng to cả trang khi chạm nhanh 2 lần hoặc chụm tay trên bảng cây
+svg.addEventListener('touchend',e=>e.preventDefault(),{passive:false});
+board.addEventListener('gesturestart',e=>e.preventDefault());
+svg.addEventListener('pointerup',e=>{ const wasPinch=!!pinch||touches.size>1; endTouch(e);
+  if(wasPinch){ drag=null; return; }
+  if(!drag) return; svg.classList.remove('panning');
   const d=drag; drag=null; if(d.moved) return;
   const k = d.node ? d.node.dataset.k : null;
   pinned = k;
@@ -360,7 +387,11 @@ function zoom(f,cx,cy){
 svg.addEventListener('wheel',e=>{ e.preventDefault(); zoom(e.deltaY>0?1.12:1/1.12,e.clientX,e.clientY); },{passive:false});
 document.getElementById('zin').onclick=()=>zoom(1/1.25);
 document.getElementById('zout').onclick=()=>zoom(1.25);
-document.getElementById('zfit').onclick=()=>{ view={...HOME}; applyView(); };
+// Điện thoại dọc: đẩy cây lên cao hơn một chút để tấm thông tin ở đáy không che các ô
+function homeView(){ view={...HOME};
+  if(SHEET.matches){ const r=svg.getBoundingClientRect(); if(r.width) view.y+=Math.min(90,r.height*.12)*Math.max(HOME.w/r.width,HOME.h/r.height); } }
+homeView(); applyView();
+document.getElementById('zfit').onclick=()=>{ homeView(); applyView(); };
 
 /* ================== ĐIỀU KHIỂN ================== */
 function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');

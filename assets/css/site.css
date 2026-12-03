@@ -9,6 +9,13 @@
   --z-font:"Be Vietnam Pro","Segoe UI Variable","Segoe UI",Roboto,Arial,sans-serif;
 }
 
+/* ---------- Điện thoại: không tự phóng to trang khi chạm nhanh 2 lần ---------- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
+a,button,input,select,textarea,label,summary,[role=button],[data-item],[data-node]{touch-action:manipulation}
+button,a,[role=button]{-webkit-tap-highlight-color:transparent}
+/* iOS tự zoom khi gõ vào ô chữ nhỏ hơn 16px */
+@media (max-width:760px){ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important} }
+
 /* ---------- Menu chung ---------- */
 .z-nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:20px;padding:10px 24px;
   background:rgba(6,9,20,.78);backdrop-filter:blur(16px);border-bottom:1px solid var(--z-stroke);font-family:var(--z-font)}

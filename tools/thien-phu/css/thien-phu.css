@@ -249,5 +249,75 @@
   @media (max-width:760px){
     .appbar{padding:10px 12px;gap:10px;grid-template-columns:1fr auto} .plans{grid-column:1/-1;grid-row:2} .plans-lbl{display:none} .brand p{display:none} nav.tabs.floating{justify-content:flex-start} nav.tabs button{padding:7px 10px} nav.tabs button .sub{display:none}
     .stats{padding:10px 12px;gap:8px} .stat{padding:10px 12px} .stat .val{font-size:17px}
-    #board{margin:0 12px 12px} .hint,.legend{display:none} .pop{width:min(330px,calc(100vw - 40px))}
+    #board{margin:0 12px 12px} .hint,.legend{display:none}
   }
+
+  /* ---------- Điện thoại dọc ---------- */
+  .pop-bg{display:none}
+  #board,.pop{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+  @media (max-width:760px){
+    body.tool-page{height:auto;min-height:100vh;min-height:100dvh}
+    /* Xu: 2 cột gọn */
+    .stats{grid-template-columns:1fr 1fr}
+    .stat{padding:8px 11px;border-radius:12px}
+    .stat .lbl{font-size:10px;letter-spacing:.6px}
+    .stat .val{font-size:16px;margin-top:1px}
+    .stat .val small{display:block;margin:1px 0 0;font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .stat input{font-size:16px;padding:2px 6px}
+    .bar{margin-top:5px;height:5px}
+    .dots{margin-top:5px} .dots i{width:13px;height:13px}
+    /* Bảng cây cao gần bằng màn hình (vẫn chừa mép trên để vuốt cuộn trang) */
+    #board{flex:none;height:calc(100vh - 96px);height:calc(100svh - 96px);min-height:440px;border-radius:18px}
+    nav.tabs.floating{left:8px;right:8px;top:8px;overflow:visible;gap:3px;padding:3px;border-radius:12px}
+    /* 4 tab hệ luôn hiện đủ 1 hàng: chia đều, icon nằm trên chữ */
+    nav.tabs.floating button{flex:1 1 auto;min-width:0;flex-direction:column;justify-content:center;gap:3px;padding:5px 2px;border-radius:9px;
+      font-size:11px;line-height:1.15;letter-spacing:-.1px;white-space:nowrap}
+    nav.tabs.floating button .ic{width:20px;height:20px;border-radius:6px;font-size:12px}
+    nav.tabs.floating button .ic svg{width:13px;height:13px}
+    #board .toolbar,#board .zoombtns{top:66px}
+    #board .toolbar{left:8px} #board .zoombtns{right:8px}
+    .chip{padding:6px 10px;font-size:12px}
+    .zoombtns button{width:38px;height:38px}
+
+    /* Bảng thông tin ô → bảng lớn nổi giữa màn hình (giống trong game), nền phía sau tối mờ */
+    .pop-bg{position:fixed;inset:0;z-index:120;background:rgba(3,6,18,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+      display:none;animation:bgIn .18s ease-out}
+    .pop-bg.show{display:block}
+    .pop{position:fixed;z-index:121;left:50%!important;top:50%!important;transform:translate(-50%,-50%);
+      width:min(400px,calc(100vw - 24px));max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);border-radius:22px;
+      display:none;flex-direction:column;animation:popIn .22s cubic-bezier(.2,.9,.3,1.2);
+      box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 0 1px color-mix(in srgb,var(--bc) 35%,transparent)}
+    .pop.show{display:flex}
+    .pop.preview{display:none}
+    .pop-head{flex:none;gap:14px;padding:18px 50px 16px 16px}
+    .pop-badge svg{width:78px;height:78px}
+    .pop-branch{font-size:11px}
+    .pop-name{font-size:20px;line-height:1.2;margin-top:3px}
+    .pop-lvrow{margin-top:8px}
+    .pop-lv{font-size:13.5px}
+    .pop-x{right:10px;top:10px;width:36px;height:36px;font-size:16px;border-radius:10px}
+    .pop-body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:14px 14px 4px;gap:10px}
+    .pop-sec{padding:11px 14px;border-radius:14px;text-align:center}
+    .pop-tag{justify-content:center;font-size:11px;margin-bottom:5px}
+    .pop-txt{font-size:17px;line-height:1.4}
+    .pop-txt.small{font-size:14.5px}
+    .pop-cost > div{padding:8px 12px}
+    .pop-cost b{font-size:17px}
+    .pop-max{padding:11px;font-size:15px}
+    .pop-lock{font-size:13.5px;padding:10px 12px}
+    .pop-btns{flex:none;padding:12px 14px 16px;gap:10px}
+    .pop-up{padding:15px 16px;font-size:17px;border-radius:14px}
+    .pop-down{width:56px;font-size:24px;border-radius:14px}
+    .pop-auto{padding:11px 8px;border-radius:14px}
+    .pop-auto small{font-size:13px}
+    .pop-auto span{font-size:14.5px}
+    .pop-tip{display:none}
+  }
+  @media (max-width:370px){
+    nav.tabs.floating button{font-size:10.5px;letter-spacing:-.2px;padding:5px 1px}
+    .pop-badge svg{width:64px;height:64px}
+    .pop-name{font-size:18px}
+    .pop-txt{font-size:15.5px}
+  }
+  @keyframes popIn{from{transform:translate(-50%,-46%) scale(.94);opacity:0}to{transform:translate(-50%,-50%);opacity:1}}
+  @keyframes bgIn{from{opacity:0}to{opacity:1}}
