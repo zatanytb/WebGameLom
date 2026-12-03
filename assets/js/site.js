@@ -46,6 +46,16 @@ const SITE = {
       tags: ['Lịch event', 'Vật phẩm'],
       status: 'live',
     },
+    {
+      id: 'tuoi-server',
+      name: 'Tuổi Server',
+      desc: 'Tra server mở ngày nào, đã mở bao lâu và các server đã gộp vào. Công cụ của lomguide.com, có hướng dẫn tiếng Việt.',
+      href: 'tools/tuoi-server/',
+      icon: '⏳',
+      color: ['#3ddc84', '#3b82f6'],
+      tags: ['Ngày mở server', 'Server gộp'],
+      status: 'live',
+    },
     // Ví dụ công cụ sắp ra mắt (status: 'soon' → hiện thẻ "Sắp ra mắt", không có link)
     {
       id: 'coming-soon',

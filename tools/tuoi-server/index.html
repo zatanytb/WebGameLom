@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tuổi Server – Tra ngày mở & server gộp · Zatan Gaming</title>
+<meta name="description" content="Tra cứu server mở ngày nào, đã mở bao nhiêu ngày và những server nào đã gộp vào – ngay trên web Zatan Gaming.">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css?v=12">
+<link rel="stylesheet" href="css/tuoi-server.css?v=2">
+</head>
+<body class="z-home">
+<div class="z-bgfx"></div>
+<div id="z-nav" data-root="../../" data-active="tuoi-server"></div>
+
+<main class="z-wrap sa-page">
+  <section class="sa-hero">
+    <span class="z-kicker">Tra cứu</span>
+    <h1>Tuổi Server</h1>
+    <p>Xem server mở ngày nào, đã mở được bao lâu và những server nào đã gộp vào – tra ngay tại đây.</p>
+  </section>
+
+  <!-- Hướng dẫn 4 bước: giao diện công cụ bên dưới là tiếng Anh -->
+  <ol class="sa-steps">
+    <li><b>1</b><div><small>Region</small><span>Chọn <em>SEA</em></span></div></li>
+    <li><b>2</b><div><small>Prefix</small><span>Chọn <em>VN</em></span></div></li>
+    <li><b>3</b><div><small>Number</small><span>Gõ số server, vd <em>444</em></span></div></li>
+    <li><b>4</b><div><small>Tra</small><span>Bấm nút <em class="ic">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></em></span></div></li>
+  </ol>
+
+  <section class="sa-frame">
+    <div class="sa-bar">
+      <span class="sa-src"><i></i>Công cụ của <a href="https://lomguide.com/tools/server-age/" target="_blank" rel="noopener">lomguide.com</a></span>
+      <button class="sa-reload" id="reload" title="Tải lại công cụ">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Tải lại</button>
+    </div>
+    <div class="sa-box">
+      <div class="sa-loading" id="loading"><span></span>Đang tải công cụ…</div>
+      <iframe id="tool" src="https://lomguide.com/tools/server-age/" title="Tra tuổi server – lomguide.com"
+        referrerpolicy="strict-origin-when-cross-origin"
+        sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe>
+    </div>
+    <p class="sa-fallback">Khung trống hoặc báo lỗi? <a href="https://lomguide.com/tools/server-age/" target="_blank" rel="noopener">Mở công cụ ở tab mới ↗</a></p>
+  </section>
+
+  <!-- Giải thích các cột kết quả -->
+  <section class="sa-glossary">
+    <h2>Đọc kết quả</h2>
+    <dl>
+      <div><dt>Launch Date</dt><dd>Ngày server mở</dd></div>
+      <div><dt>Age</dt><dd>Đã mở được bao lâu (d = ngày, h = giờ)</dd></div>
+      <div><dt>In-game Day</dt><dd>Server đang ở ngày thứ mấy trong game</dd></div>
+      <div><dt>Merges</dt><dd>Các server đã gộp vào server này – bấm để xem danh sách</dd></div>
+      <div><dt>✓ Main</dt><dd>Server chính (các server khác gộp vào nó)</dd></div>
+      <div><dt>NEW</dt><dd>Server mới mở gần đây nhất</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer class="z-footer"><div class="z-wrap"><span>© <span data-year></span> Zatan Gaming · Công cụ tra cứu do lomguide.com phát triển</span></div></footer>
+
+<script src="../../assets/js/site.js?v=14"></script>
+<script>
+  // Ẩn dòng "Đang tải" khi công cụ đã tải xong; nút "Tải lại" để làm mới khung
+  const tool = document.getElementById('tool'), loading = document.getElementById('loading');
+  // Cắt bớt phần menu của lomguide để chỉ còn công cụ:
+  //  - khung rộng (trang họ ≥ 769px): menu nằm cột trái rộng 280px → kéo khung sang trái 280px
+  //  - khung hẹp (điện thoại): menu thu thành thanh ☰ cao 54px dính trên cùng → kéo khung lên 54px
+  const SIDEBAR = 280, TOPBAR = 54, BREAK = 769;
+  const box = tool.parentElement;
+  function fitTool() {
+    const w = box.clientWidth;
+    const wide = w + SIDEBAR >= BREAK;
+    tool.style.width = (wide ? w + SIDEBAR : w) + 'px';
+    tool.style.marginLeft = wide ? -SIDEBAR + 'px' : '0';
+    tool.style.marginTop = wide ? '0' : -TOPBAR + 'px';
+    box.style.setProperty('--cut', wide ? '0px' : TOPBAR + 'px');
+  }
+  fitTool();
+  addEventListener('resize', fitTool);
+  tool.addEventListener('load', () => loading.classList.add('done'));
+  document.getElementById('reload').onclick = () => { loading.classList.remove('done'); tool.src = tool.src; };
+</script>
+</body>
+</html>

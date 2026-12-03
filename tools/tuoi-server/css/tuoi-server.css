@@ -1,0 +1,64 @@
+/* =====================================================================
+   Tuổi Server – trang nhúng công cụ của lomguide.com kèm hướng dẫn tiếng Việt
+   ===================================================================== */
+.sa-page{padding-top:48px;padding-bottom:70px;font-family:var(--z-font);color:var(--z-text)}
+.sa-hero{text-align:center;max-width:720px;margin:0 auto}
+.sa-hero h1{margin:10px 0 10px;font-size:clamp(34px,6vw,54px);line-height:1.1;font-weight:800;letter-spacing:-.02em;
+  background:linear-gradient(90deg,#fff 20%,#ffd76a 60%,#ff8a5c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sa-hero p{margin:0 auto;color:var(--z-muted);font-size:16px;line-height:1.6}
+
+/* ---------- 4 bước ---------- */
+.sa-steps{list-style:none;margin:30px auto 22px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:980px}
+.sa-steps li{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--z-surface);border:1px solid var(--z-stroke)}
+.sa-steps b{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-size:15px;color:#2b1700;
+  background:linear-gradient(135deg,#ffd76a,#ff8a3c);box-shadow:0 6px 16px rgba(255,138,60,.3)}
+.sa-steps small{display:block;font-size:10.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--z-muted)}
+.sa-steps span{display:block;font-size:14px;font-weight:600;margin-top:1px}
+.sa-steps em{font-style:normal;font-weight:800;color:var(--z-gold)}
+.sa-steps em.ic{display:inline-grid;place-items:center;width:24px;height:22px;border-radius:6px;vertical-align:-5px;color:#fff;background:#3b82f6}
+
+/* ---------- Khung công cụ ---------- */
+.sa-frame{max-width:1100px;margin:0 auto;border-radius:22px;overflow:hidden;background:var(--z-surface);border:1px solid var(--z-stroke-hi);
+  box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.sa-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid var(--z-stroke);background:rgba(255,255,255,.03)}
+.sa-src{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--z-muted)}
+.sa-src i{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 10px #3ddc84}
+.sa-src a{color:var(--z-text);font-weight:700;text-decoration:none;border-bottom:1px dashed var(--z-stroke-hi)}
+.sa-src a:hover{color:var(--z-gold)}
+.sa-reload{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:10px;border:1px solid var(--z-stroke);background:rgba(255,255,255,.04);
+  color:var(--z-text);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.sa-reload:hover{background:rgba(255,255,255,.09)}
+/* --cut: phần thanh menu của lomguide bị cắt ở mép trên (JS đặt) → cộng thêm vào chiều cao khung */
+.sa-box{--cut:0px;--h:min(1000px,calc(100vh - 120px));position:relative;overflow:hidden;background:#0f172a;height:max(640px,var(--h))}
+.sa-box iframe{display:block;width:100%;max-width:none;height:calc(100% + var(--cut));border:0;background:#0f172a}
+.sa-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:12px;color:var(--z-muted);font-size:14px;
+  background:#0f172a;transition:opacity .3s,visibility .3s}
+.sa-loading.done{opacity:0;visibility:hidden}
+.sa-loading span{width:22px;height:22px;border-radius:50%;border:3px solid rgba(255,255,255,.12);border-top-color:var(--z-gold);animation:saSpin .8s linear infinite}
+@keyframes saSpin{to{transform:rotate(360deg)}}
+.sa-fallback{margin:0;padding:10px 14px;font-size:12.5px;color:var(--z-muted);text-align:center;border-top:1px solid var(--z-stroke)}
+.sa-fallback a{color:var(--z-gold);font-weight:600;text-decoration:none}
+
+/* ---------- Giải thích kết quả ---------- */
+.sa-glossary{max-width:1100px;margin:34px auto 0}
+.sa-glossary h2{font-size:20px;margin:0 0 14px}
+.sa-glossary dl{margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sa-glossary dl > div{padding:12px 14px;border-radius:14px;background:var(--z-surface);border:1px solid var(--z-stroke)}
+.sa-glossary dt{font-weight:800;font-size:14px;color:var(--z-gold)}
+.sa-glossary dd{margin:3px 0 0;font-size:13.5px;color:var(--z-muted);line-height:1.5}
+
+@media (max-width:900px){
+  .sa-steps{grid-template-columns:1fr 1fr}
+  .sa-glossary dl{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .sa-page{padding-top:30px}
+  .sa-hero p{font-size:14.5px}
+  .sa-steps{gap:8px;margin:22px 0 16px}
+  .sa-steps li{padding:9px 10px;gap:9px;border-radius:13px}
+  .sa-steps b{width:26px;height:26px;font-size:13px;border-radius:8px}
+  .sa-steps span{font-size:12.5px}
+  .sa-frame{margin:0 -12px;border-radius:16px}
+  .sa-box{--h:calc(100svh - 110px);height:max(560px,var(--h))}
+  .sa-glossary dl{grid-template-columns:1fr}
+}
