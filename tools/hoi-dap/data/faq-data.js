@@ -46,7 +46,7 @@ window.FAQ_DATA = {
       "pinned": true,
       "date": "2026-12-03",
       "q": "Nâng full bảng Thiên Phú tốn tối đa bao nhiêu Xu Lông Vũ Thần?",
-      "a": "Tối đa **262.992 Xu Lông Vũ Thần**.\n\nCả bảng chỉ được cộng tối đa **4 điểm cuối**, nên mở được nhiều nhất **8 nhánh**:\n- Mỗi nhánh nâng full (trừ điểm cuối): **32.082 Xu**\n- Mỗi điểm cuối: **1.584 Xu**\n- Tổng: 8 × 32.082 + 4 × 1.584 = **262.992 Xu**\n\n> Dùng [công cụ Thiên Phú](../thien-phu/index.html) để tính chính xác số Xu cho build của bạn."
+      "a": "Tối đa **262.992 Xu Lông Vũ Thần**.\n\nCả bảng chỉ được cộng tối đa **4 điểm cuối**, nên mở được nhiều nhất **8 nhánh**:\n- Mỗi nhánh nâng full (trừ điểm cuối): **32.082 Xu**\n- Mỗi điểm cuối: **1.584 Xu**\n- Tổng: 8 × 32.082 + 4 × 1.584 = **262.992 Xu**\n\n> Dùng [công cụ Thiên Phú](../thien-phu/) để tính chính xác số Xu cho build của bạn."
     },
     {
       "id": "luu-chia-se-build",

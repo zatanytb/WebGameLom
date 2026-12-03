@@ -42,7 +42,7 @@ web không có chỗ nào cho người xem gửi/sửa dữ liệu. Quy trình �
 2. Bấm **Lưu vào file** → chọn `tools/hoi-dap/data/faq-data.js` (Chrome/Edge), hoặc **Tải file** rồi chép đè.
 3. Đẩy thay đổi lên GitHub → web tự cập nhật.
 
-Mỗi câu có link riêng (`.../hoi-dap/index.html#ma-cau-hoi`) – bấm "Sao chép link câu này" để gửi cho viewer.
+Mỗi câu có link riêng (`.../hoi-dap/#ma-cau-hoi`) – bấm "Sao chép link câu này" để gửi cho viewer.
 Mã câu hỏi được giữ nguyên khi sửa nội dung, nên link cũ không bị hỏng.
 
 ## Máy Nấm (tools/may-nam/)
@@ -60,6 +60,7 @@ Web chạy trên **GitHub Pages**, tên miền mua ở Hostinger.
 
 - `CNAME` chứa tên miền, **đừng xoá**. `.nojekyll` giúp GitHub đưa web lên nguyên trạng. `.gitignore` chặn thư mục `.claude/`.
 - **Cập nhật web:** sửa file → mở GitHub Desktop → ghi chú → **Commit to main** → **Push origin** → khoảng 1 phút sau web đổi.
+- Link trong web trỏ tới thư mục (`tools/thien-phu/`), không có đuôi `index.html`. Ai mở link cũ có đuôi thì thanh địa chỉ tự bỏ đuôi (`tidyUrls()` trong `site.js`).
 - DNS ở Hostinger: 4 bản ghi A `@` → 185.199.108.153 / .109.153 / .110.153 / .111.153; CNAME `www` → `<tài-khoản>.github.io`.
 
 ## Chạy thử trên máy

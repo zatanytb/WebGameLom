@@ -15,7 +15,7 @@ const SITE = {
       id: 'thien-phu',
       name: 'Thiên Phú',
       desc: 'Mô phỏng bảng Thiên Phú 4 tab, tính chính xác Xu Lông Vũ Thần và chia sẻ build bằng link.',
-      href: 'tools/thien-phu/index.html',
+      href: 'tools/thien-phu/',
       icon: '✦',
       color: ['#ffd35a', '#ff8a5c'],
       tags: ['Tính Xu', 'Chia sẻ build'],
@@ -25,7 +25,7 @@ const SITE = {
       id: 'hoi-dap',
       name: 'Hỏi đáp',
       desc: 'Tổng hợp những câu viewer hay hỏi: tân thủ, Thiên Phú, tài nguyên… Tự tra cứu nhanh, không cần chờ trả lời.',
-      href: 'tools/hoi-dap/index.html',
+      href: 'tools/hoi-dap/',
       icon: '?',
       color: ['#7c6bff', '#5cc8ff'],
       tags: ['Tân thủ', 'Tra cứu nhanh'],
@@ -35,7 +35,7 @@ const SITE = {
       id: 'may-nam',
       name: 'Máy Nấm',
       desc: 'Lịch event Máy Nấm theo từng tuần (tuần 1–16 và chu kỳ lặp lại). Rê chuột vào vật phẩm để xem thông tin.',
-      href: 'tools/may-nam/index.html',
+      href: 'tools/may-nam/',
       icon: '🍄',
       color: ['#ff6b8b', '#ffb36b'],
       tags: ['Lịch event', 'Vật phẩm'],
@@ -75,10 +75,10 @@ function renderSiteNav() {
   const live = SITE.tools.filter(t => t.status === 'live');
   el.className = 'z-nav';
   el.innerHTML = `
-    <a class="z-brand" href="${root}index.html">${zLogo(34)}<span>Zatan<b>Gaming</b></span></a>
+    <a class="z-brand" href="${root || './'}">${zLogo(34)}<span>Zatan<b>Gaming</b></span></a>
     <button class="z-burger" aria-label="Mở menu">${ICONS.menu}</button>
     <nav class="z-links">
-      <a href="${root}index.html" class="${active === 'home' ? 'on' : ''}">Trang chủ</a>
+      <a href="${root || './'}" class="${active === 'home' ? 'on' : ''}">Trang chủ</a>
       <div class="z-drop ${live.some(t => t.id === active && !t.nav) ? 'on' : ''}">
         <button>Công cụ ${ICONS.chevron}</button>
         <div class="z-menu">
@@ -88,7 +88,7 @@ function renderSiteNav() {
         </div>
       </div>
       ${SITE.tools.filter(t => t.nav && t.status === 'live').map(t => `<a href="${root}${t.href}" class="${t.id === active ? 'on' : ''}">${t.name}</a>`).join('')}
-      <a href="${root}index.html#cong-dong">Cộng đồng</a>
+      <a href="${root || './'}#cong-dong">Cộng đồng</a>
       <a class="z-pill zalo" href="${SITE.zalo}" target="_blank" rel="noopener">${ICONS.zalo}Zalo</a>
       <a class="z-pill yt" href="${SITE.youtube}" target="_blank" rel="noopener">${ICONS.youtube}YouTube</a>
     </nav>`;
@@ -158,6 +158,23 @@ function zDialog({ title = '', message = '', input = null, okText = 'Đồng ý'
 const zConfirm = (message, opts = {}) => zDialog({ title: opts.title || 'Xác nhận', message, okText: opts.okText || 'Đồng ý', danger: opts.danger });
 const zPrompt = (message, value = '', opts = {}) => zDialog({ title: opts.title || '', message, input: value, okText: opts.okText || 'OK' });
 
+/* Link gọn: zatangaming.com/tools/thien-phu/ thay vì .../index.html
+   - Trên web: ai mở link cũ có đuôi /index.html thì thanh địa chỉ tự bỏ đuôi (giữ nguyên #...).
+   - Mở thẳng file trên máy (file://) thì trình duyệt không tự mở index.html trong thư mục → thêm lại đuôi. */
+function tidyUrls() {
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('a[href]').forEach(a => {
+      const h = a.getAttribute('href');
+      if (/^[a-z]+:/i.test(h) || h.startsWith('#')) return;
+      const [path, hash] = h.split('#');
+      if (path === '' || path.endsWith('/')) a.setAttribute('href', (path || './') + 'index.html' + (hash !== undefined ? '#' + hash : ''));
+    });
+  } else if (/\/index\.html$/.test(location.pathname)) {
+    history.replaceState(history.state, '', location.pathname.replace(/index\.html$/, '') + location.search + location.hash);
+  }
+}
+
 renderSiteNav();
 renderToolCards();
 bindSocialLinks();
+tidyUrls();
