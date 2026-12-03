@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đánh Giá Trang Bị – Tier Thần Khí, Thú Cưỡi, Cánh · Zatan Gaming</title>
+<meta name="description" content="Bảng xếp hạng S+ đến C cho Thần Khí, Thú Cưỡi và Cánh theo từng hệ: Kiếm, Rìu, Cung, Nỏ, Thú Vương, Linh Tôn, Pháp Sư Đỏ, Pháp Sư Vàng.">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css?v=12">
+<link rel="stylesheet" href="css/danh-gia.css?v=4">
+</head>
+<body class="z-home">
+<div class="z-bgfx"></div>
+<div id="z-nav" data-root="../../" data-active="danh-gia"></div>
+
+<main class="z-wrap dg">
+  <section class="dg-hero">
+    <span class="z-kicker">Xếp hạng</span>
+    <h1>Đánh Giá Trang Bị</h1>
+    <p>Trang bị nào mạnh nhất cho hệ của bạn? Chọn loại trang bị và hệ phái để xem bảng xếp hạng từ <b>S+</b> đến <b>C</b>. Bấm vào trang bị để xem kỹ năng và hiệu ứng sở hữu.</p>
+    <div class="dg-demo" id="demo" hidden>Bản thử – xếp hạng đang là số liệu minh hoạ, chưa phải đánh giá chính thức</div>
+  </section>
+
+  <!-- Loại trang bị -->
+  <nav class="dg-cats" id="cats" aria-label="Loại trang bị"></nav>
+
+  <!-- Hệ phái -->
+  <section class="dg-classes">
+    <h2 class="dg-label">Chọn hệ phái</h2>
+    <div class="dg-cls" id="classes"></div>
+  </section>
+
+  <!-- Bảng tier -->
+  <section class="dg-board" id="board" aria-live="polite"></section>
+
+  <!-- Toàn bộ trang bị của tab, kèm hạng ở cả 8 hệ -->
+  <section class="dg-all">
+    <h2 class="dg-label">Tất cả <span id="allName"></span> · hạng theo từng hệ</h2>
+    <div class="dg-cards" id="cards"></div>
+  </section>
+  <p class="dg-updated" id="updated"></p>
+</main>
+
+<!-- Bảng chi tiết trang bị -->
+<div class="dg-modal" id="modal" hidden>
+  <div class="dg-modal-bg" data-close></div>
+  <article class="dg-sheet" id="sheet" role="dialog" aria-modal="true"></article>
+</div>
+
+<footer class="z-footer"><div class="z-wrap"><span>© <span data-year></span> Zatan Gaming</span></div></footer>
+
+<script src="../../assets/js/site.js?v=15"></script>
+<script src="js/data.js?v=2"></script>
+<script src="js/app.js?v=4"></script>
+</body>
+</html>

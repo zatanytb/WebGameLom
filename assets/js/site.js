@@ -47,6 +47,16 @@ const SITE = {
       status: 'live',
     },
     {
+      id: 'danh-gia',
+      name: 'Đánh Giá Trang Bị',
+      desc: 'Bảng xếp hạng S+ đến C cho Thần Khí, Thú Cưỡi và Cánh theo từng hệ phái. Xem kỹ năng và hiệu ứng sở hữu.',
+      href: 'tools/danh-gia/',
+      icon: '🏆',
+      color: ['#ff5f6d', '#ffc371'],
+      tags: ['Tier list', '8 hệ phái'],
+      status: 'live',
+    },
+    {
       id: 'tuoi-server',
       name: 'Tuổi Server',
       desc: 'Tra server mở ngày nào, đã mở bao lâu và các server đã gộp vào. Công cụ của lomguide.com, có hướng dẫn tiếng Việt.',

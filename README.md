@@ -54,6 +54,16 @@ Mọi dữ liệu nằm trong `tools/may-nam/js/data.js`:
   Icon đang cắt tạm từ ảnh lịch (`sprite`). Có icon riêng thì bỏ vào `img/` và điền `icon: 'img/ten.png'`.
 - `MN_SCHEDULE.intro` (tuần 1–16) và `MN_SCHEDULE.cycle` (chu kỳ lặp từ tuần 17).
 
+## Đánh Giá Trang Bị (tools/danh-gia/)
+
+Mọi dữ liệu nằm trong `tools/danh-gia/js/data.js`:
+
+- `DG_ITEMS`: mỗi trang bị gồm `id`, `cat` (`than-khi` | `thu-cuoi` | `canh` – Đeo Lưng tính là Cánh), `name`, `skill`, `own` (hiệu ứng sở hữu 1 sao),
+  `tier` (hạng `S+`/`S`/`A`/`B`/`C` cho từng hệ), `note` (nhận xét, tuỳ chọn).
+- Ảnh: `img/<id>.jpg` (ảnh nền vật phẩm) và `img/<id>-skill.png` (icon kỹ năng, dùng làm icon trong bảng tier).
+- `DG_CONFIG.demo = false` khi đã điền xếp hạng thật (tắt dòng "Bản thử").
+- Link mở sẵn đúng bảng: `.../danh-gia/#thu-cuoi/kiem` (loại / hệ).
+
 ## Đăng web (zatangaming.com)
 
 Web chạy trên **GitHub Pages**, tên miền mua ở Hostinger.
