@@ -10,6 +10,11 @@ const SITE = {
   zalo: 'https://zalo.me/0364313062',
   zaloPhone: '0364 313 062',
   zaloGroup: 'https://zalo.me/g/wqtbfm932',   // nhóm cộng đồng Zalo
+  // ĐẾM LƯỢT TRUY CẬP (chỉ chạy trên zatangaming.com, không chạy khi thử trên máy).
+  // Điền 1 trong 2 (để trống = tắt):
+  //  - goatcounter: mã đã đăng ký ở goatcounter.com, ví dụ 'zatangaming'
+  //  - cloudflareToken: token lấy ở Cloudflare → Web Analytics
+  analytics: { goatcounter: 'zatangaming', cloudflareToken: '' },   // xem số liệu: https://zatangaming.goatcounter.com
   tools: [
     {
       id: 'thien-phu',
@@ -174,7 +179,19 @@ function tidyUrls() {
   }
 }
 
+/* Gắn mã đếm lượt truy cập (xem SITE.analytics). Không đếm khi chạy trên máy và trang soạn thảo của chủ kênh. */
+function loadAnalytics() {
+  const a = SITE.analytics || {};
+  if (!/^(www\.)?zatangaming\.com$/.test(location.hostname) || /soan-thao/.test(location.pathname)) return;
+  const add = attrs => { const s = document.createElement('script'); Object.assign(s, { async: true }); for (const k in attrs) s.setAttribute(k, attrs[k]); document.head.appendChild(s); };
+  if (/^[\w-]+$/.test(a.goatcounter || ''))
+    add({ 'data-goatcounter': `https://${a.goatcounter}.goatcounter.com/count`, src: 'https://gc.zgo.at/count.js' });
+  if (/^[\w-]+$/.test(a.cloudflareToken || ''))
+    add({ 'data-cf-beacon': JSON.stringify({ token: a.cloudflareToken }), src: 'https://static.cloudflareinsights.com/beacon.min.js', defer: '' });
+}
+
 renderSiteNav();
 renderToolCards();
 bindSocialLinks();
 tidyUrls();
+loadAnalytics();
