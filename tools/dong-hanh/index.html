@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đồng Hành – Xếp đội hình 6 ô và hiệu ứng ra trận · Zatan Gaming</title>
+<meta name="description" content="Xếp thử đội hình 6 Đồng Hành trong 3 phương án, xem hiệu ứng ra trận của từng Đồng Hành và cảnh báo trùng chủng tộc. Số liệu lấy từ dữ liệu game.">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css?v=12">
+<link rel="stylesheet" href="css/dong-hanh.css?v=4">
+</head>
+<body class="z-home">
+<div class="z-bgfx"></div>
+<div id="z-nav" data-root="../../" data-active="dong-hanh"></div>
+
+<main class="z-wrap dh">
+  <section class="dh-hero">
+    <span class="z-kicker">Công cụ</span>
+    <h1>Đồng Hành</h1>
+    <p>Xếp thử đội hình <b>6 ô Đồng Hành</b> trong 3 phương án và xem <b>hiệu ứng ra trận</b> của từng Đồng Hành.
+      Đồng Hành cùng chủng tộc không cộng dồn hiệu ứng – trang sẽ báo khi bị trùng. Tích <b>Linh Tôn</b> để xem thêm 2 kỹ năng kết hợp Đồng Hành.</p>
+  </section>
+
+  <section class="dh-team" id="team">
+    <div class="dh-bar">
+      <div class="dh-plans" id="plans" role="tablist" aria-label="Phương án"></div>
+      <label class="dh-boost"><input type="checkbox" id="boost"><span><b>Linh Tôn</b> · Vạn Linh Cùng Múa <small>+20% hiệu ứng ra trận · 2 kỹ năng kết hợp Đồng Hành</small></span></label>
+    </div>
+    <div class="dh-slots" id="slots"></div>
+    <div class="dh-combo" id="combo" hidden></div>
+    <p class="dh-hint" id="hint"></p>
+    <div class="dh-fx" id="fx"></div>
+    <div class="dh-actions">
+      <button id="share">🔗 Sao chép link đội hình</button>
+      <button id="clear">Xoá phương án này</button>
+    </div>
+  </section>
+
+  <section class="dh-list">
+    <div class="dh-tools">
+      <label class="dh-search"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="Tìm tên, chủng tộc hoặc hiệu ứng…" aria-label="Tìm Đồng Hành"></label>
+      <div class="dh-filter" id="fq" role="group" aria-label="Phẩm chất"></div>
+      <div class="dh-filter" id="ft" role="group" aria-label="Loại"></div>
+      <span class="dh-count" id="count"></span>
+    </div>
+    <div class="dh-grid" id="grid"></div>
+    <p class="dh-tip">Bấm vào icon để xem hiệu ứng ra trận, bấm <b>+</b> / <b>−</b> ở góc để thêm hoặc bỏ khỏi phương án đang chọn.</p>
+    <div class="dh-info" id="info" hidden></div>
+  </section>
+</main>
+
+<footer class="z-footer"><div class="z-wrap"><span>© <span data-year></span> Zatan Gaming</span></div></footer>
+
+<script src="../../assets/js/site.js?v=22"></script>
+<script src="js/data.js?v=2"></script>
+<script src="js/app.js?v=5"></script>
+</body>
+</html>

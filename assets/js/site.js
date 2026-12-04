@@ -67,6 +67,16 @@ const SITE = {
       status: 'live',
     },
     {
+      id: 'dong-hanh',
+      name: 'Đồng Hành',
+      desc: 'Xếp thử đội hình 6 ô Đồng Hành trong 3 phương án, xem hiệu ứng ra trận của từng Đồng Hành và cảnh báo trùng chủng tộc.',
+      href: 'tools/dong-hanh/',
+      icon: '🐾',
+      color: ['#ff8fb3', '#ffb347'],
+      tags: ['Đội hình 6 ô', 'Hiệu ứng ra trận'],
+      status: 'live',
+    },
+    {
       id: 'tuoi-server',
       name: 'Tuổi Server',
       desc: 'Tra server mở ngày nào, đã mở bao lâu và các server đã gộp vào. Công cụ của lomguide.com, có hướng dẫn tiếng Việt.',
