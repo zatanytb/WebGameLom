@@ -187,10 +187,13 @@
     writeHash();
     lastFocus && lastFocus.focus && lastFocus.focus(); lastFocus = null;
   }
+  // cấp dòng = bậc của pet (1–16); cấp 17 chỉ khi pet có biến thể "Làm Mới Chỉ Số" (+1 cấp mọi dòng)
+  const lvTxt = (t1, t2, t3) => t2 === t1 ? '' : `<p class="pb-max">Bậc 16 (cấp dòng 16): ${fmtDesc(t2)}</p>`
+    + (t3 && t3 !== t2 ? `<p class="pb-muted">Có biến thể <b>Làm Mới Chỉ Số</b> (+1 cấp dòng → cấp 17): ${fmtDesc(t3)}</p>` : '');
   function showEnt(e, box) {
-    const [n, c, t1, t2, ex] = PB_ENT[e];
+    const [n, c, t1, t2, ex, t3] = PB_ENT[e];
     box.innerHTML = `<b class="c${c}">${ecDot(c)}${esc(n)}</b>
-      <p>${fmtDesc(t1)}</p>${t2 !== t1 ? `<p class="pb-max">Cấp tối đa: ${fmtDesc(t2)}</p>` : ''}
+      <p>${fmtDesc(t1)}</p>${lvTxt(t1, t2, t3)}
       ${ex.length ? `<p class="pb-muted">Không ra cùng: ${ex.filter(x => PB_ENT[x]).map(x => esc(PB_ENT[x][0])).join(', ')}</p>` : ''}`;
   }
 
@@ -336,10 +339,10 @@
     }).sort((a, b) => [1, 2, 3, 5, 4, 6, 7].indexOf(PB_ENT[a][1]) - [1, 2, 3, 5, 4, 6, 7].indexOf(PB_ENT[b][1]) || a - b);
     $('ecount').textContent = `${ids.length} dòng`;
     $('ents').innerHTML = ids.map(e => {
-      const [n, c, t1, t2, ex] = PB_ENT[e], ps = ENT_PETS[e] || [];
+      const [n, c, t1, t2, ex, t3] = PB_ENT[e], ps = ENT_PETS[e] || [];
       return `<article class="pb-ent c${c}">
         <header><b>${ecDot(c)}${esc(n)}</b><span>${EC[c][0]}</span></header>
-        <p>${fmtDesc(t1)}</p>${t2 !== t1 ? `<p class="pb-max">Cấp tối đa: ${fmtDesc(t2)}</p>` : ''}
+        <p>${fmtDesc(t1)}</p>${lvTxt(t1, t2, t3)}
         ${ex.length ? `<p class="pb-muted">Không ra cùng: ${ex.filter(x => PB_ENT[x]).map(x => esc(PB_ENT[x][0])).join(', ')}</p>` : ''}
         ${c === 6 ? '<p class="pb-muted">Dòng biến thể – có thể xuất hiện khi bồi dưỡng.</p>'
           : c === 7 ? '<p class="pb-muted">Dòng Gia Viên – mọi Thú Cưng Bay đều có thể ra.</p>'
