@@ -178,3 +178,10 @@ a.z-card:hover::before{opacity:1}
   .z-stats{grid-template-columns:1fr 1fr;margin-bottom:64px}
   .z-features,.z-community{grid-template-columns:1fr}
 }
+
+/* Icon công cụ dạng ảnh (assets/img/tools) */
+.z-menu i.img,.z-card-ic.img{padding:0;background:none;overflow:hidden}
+.z-menu i.img img,.z-card-ic.img img{display:block;width:100%;height:100%}
+.z-menu i.img{width:40px;height:40px;border-radius:11px}
+.z-card-ic.img{width:64px;height:64px;border-radius:17px;font-style:normal}
+.z-menu .soon i.img img{filter:grayscale(.5) brightness(.8)}

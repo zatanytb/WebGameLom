@@ -22,6 +22,7 @@ const SITE = {
       desc: 'Mô phỏng bảng Thiên Phú 4 tab, tính chính xác Xu Lông Vũ Thần và chia sẻ build bằng link.',
       href: 'tools/thien-phu/',
       icon: '✦',
+      img: 'assets/img/tools/thien-phu.webp',
       color: ['#ffd35a', '#ff8a5c'],
       tags: ['Tính Xu', 'Chia sẻ build'],
       status: 'live',
@@ -32,6 +33,7 @@ const SITE = {
       desc: 'Bảng xếp hạng S+ đến C cho Thần Khí, Thú Cưỡi và Cánh theo từng hệ phái. Xem kỹ năng và hiệu ứng sở hữu.',
       href: 'tools/danh-gia/',
       icon: '🏆',
+      img: 'assets/img/tools/danh-gia.webp',
       color: ['#ff5f6d', '#ffc371'],
       tags: ['Tier list', '8 hệ phái'],
       status: 'live',
@@ -42,6 +44,7 @@ const SITE = {
       desc: 'Tính vật phẩm cần để tăng cấp Thú Cưỡi (Dây Cót Vô Hạn), Thần Khí (Búa Thần Uy), Đeo Lưng (Xu Lông Vũ), Công Nghệ (Quặng + thời gian), Đèn Thần (Xu + thời gian chờ) và Đồng Hành (mảnh + Vé Đồng Hành).',
       href: 'tools/tang-cap/',
       icon: '📈',
+      img: 'assets/img/tools/tang-cap.webp',
       color: ['#3ddc84', '#5cc8ff'],
       tags: ['Thú Cưỡi', 'Thần Khí', 'Đeo Lưng', 'Công Nghệ', 'Đèn Thần', 'Đồng Hành'],
       status: 'live',
@@ -52,6 +55,7 @@ const SITE = {
       desc: 'Xếp thử đội hình 6 ô Đồng Hành trong 3 phương án, xem hiệu ứng ra trận của từng Đồng Hành và cảnh báo trùng chủng tộc.',
       href: 'tools/dong-hanh/',
       icon: '🐾',
+      img: 'assets/img/tools/dong-hanh.webp',
       color: ['#ff8fb3', '#ffb347'],
       tags: ['Đội hình 6 ô', 'Hiệu ứng ra trận'],
       status: 'live',
@@ -62,6 +66,7 @@ const SITE = {
       desc: 'Tra server mở ngày nào, đã mở bao lâu và các server đã gộp vào. Công cụ của lomguide.com, có hướng dẫn tiếng Việt.',
       href: 'tools/tuoi-server/',
       icon: '⏳',
+      img: 'assets/img/tools/tuoi-server.webp',
       color: ['#3ddc84', '#3b82f6'],
       tags: ['Ngày mở server', 'Server gộp'],
       status: 'live',
@@ -72,6 +77,7 @@ const SITE = {
       desc: 'Lịch event Máy Nấm theo từng tuần (tuần 1–16 và chu kỳ lặp lại). Rê chuột vào vật phẩm để xem thông tin.',
       href: 'tools/may-nam/',
       icon: '🍄',
+      img: 'assets/img/tools/may-nam.webp',
       color: ['#ff6b8b', '#ffb36b'],
       tags: ['Lịch event', 'Vật phẩm'],
       status: 'live',
@@ -82,6 +88,7 @@ const SITE = {
       desc: 'Tổng hợp những câu viewer hay hỏi: tân thủ, Thiên Phú, tài nguyên… Tự tra cứu nhanh, không cần chờ trả lời.',
       href: 'tools/hoi-dap/',
       icon: '?',
+      img: 'assets/img/tools/hoi-dap.webp',
       color: ['#7c6bff', '#5cc8ff'],
       tags: ['Tân thủ', 'Tra cứu nhanh'],
       status: 'live',
@@ -92,6 +99,7 @@ const SITE = {
       name: 'Công cụ mới',
       desc: 'Các công cụ tính toán tiếp theo đang được phát triển. Theo dõi kênh để cập nhật sớm nhất.',
       icon: '＋',
+      img: 'assets/img/tools/cong-cu-moi.webp',
       color: ['#8b9bff', '#5cc8ff'],
       tags: ['Sắp ra mắt'],
       status: 'soon',
@@ -111,6 +119,11 @@ const zLogo = (s = 34) => `<svg width="${s}" height="${s}" viewBox="0 0 40 40" a
   <rect x="2" y="2" width="36" height="36" rx="11" fill="url(#zlg${s})"/>
   <path d="M12 12h16l-11 13h11v3H12l11-13H12z" fill="#fff"/></svg>`;
 
+/* Icon công cụ: ảnh (img) nếu có, không thì emoji trên nền gradient */
+const toolIc = (t, root, cls) => t.img
+  ? `<i class="${cls} img"><img src="${root}${t.img}" alt="" loading="lazy"></i>`
+  : `<i class="${cls}" style="background:linear-gradient(135deg,${t.color[0]},${t.color[1]})">${t.icon}</i>`;
+
 /* Vẽ menu vào <div id="z-nav" data-root="đường dẫn về gốc" data-active="id trang"> */
 function renderSiteNav() {
   const el = document.getElementById('z-nav');
@@ -128,8 +141,8 @@ function renderSiteNav() {
         <button>Công cụ ${ICONS.chevron}</button>
         <div class="z-menu">
           ${SITE.tools.map(t => t.status === 'live'
-            ? `<a href="${root}${t.href}" class="${t.id === active ? 'on' : ''}"><i style="background:linear-gradient(135deg,${t.color[0]},${t.color[1]})">${t.icon}</i><span><b>${t.name}</b><small>${t.tags.join(' · ')}</small></span></a>`
-            : `<div class="soon"><i>${t.icon}</i><span><b>${t.name}</b><small>Sắp ra mắt</small></span></div>`).join('')}
+            ? `<a href="${root}${t.href}" class="${t.id === active ? 'on' : ''}">${toolIc(t, root, '')}<span><b>${t.name}</b><small>${t.tags.join(' · ')}</small></span></a>`
+            : `<div class="soon">${toolIc(t, root, '')}<span><b>${t.name}</b><small>Sắp ra mắt</small></span></div>`).join('')}
         </div>
       </div>
       ${SITE.tools.filter(t => t.nav && t.status === 'live').map(t => `<a href="${root}${t.href}" class="${t.id === active ? 'on' : ''}">${t.name}</a>`).join('')}
@@ -150,7 +163,7 @@ function renderToolCards() {
   const root = el.dataset.root || '';
   el.innerHTML = SITE.tools.map(t => {
     const inner = `
-      <div class="z-card-ic" style="background:linear-gradient(135deg,${t.color[0]},${t.color[1]})">${t.icon}</div>
+      ${toolIc(t, root, 'z-card-ic')}
       <h3>${t.name}</h3>
       <p>${t.desc}</p>
       <div class="z-tags">${t.tags.map(x => `<span>${x}</span>`).join('')}</div>

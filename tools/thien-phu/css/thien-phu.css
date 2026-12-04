@@ -321,3 +321,5 @@
   }
   @keyframes popIn{from{transform:translate(-50%,-46%) scale(.94);opacity:0}to{transform:translate(-50%,-50%);opacity:1}}
   @keyframes bgIn{from{opacity:0}to{opacity:1}}
+
+  .logo.img{background:none;padding:0;overflow:hidden} .logo.img img{display:block;width:100%;height:100%}
