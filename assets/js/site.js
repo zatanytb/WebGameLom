@@ -67,6 +67,16 @@ const SITE = {
       status: 'live',
     },
     {
+      id: 'than-khi',
+      name: 'Tăng Cấp Thần Khí',
+      desc: 'Tính số Búa Thần Uy cần để tăng cấp Thần Khí từ Lv.1 đến Lv.300, kèm Buff HP/ATK/DEF và Bỏ qua né nhận được.',
+      href: 'tools/than-khi/',
+      icon: '🔨',
+      color: ['#9fd8ff', '#b48cff'],
+      tags: ['Tính Búa Thần Uy', 'Lv.1–300'],
+      status: 'live',
+    },
+    {
       id: 'tuoi-server',
       name: 'Tuổi Server',
       desc: 'Tra server mở ngày nào, đã mở bao lâu và các server đã gộp vào. Công cụ của lomguide.com, có hướng dẫn tiếng Việt.',

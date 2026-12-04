@@ -1,0 +1,26 @@
+/* Tăng Cấp Thần Khí – phần riêng; phần chung dùng ../thu-cuoi/css/thu-cuoi.css (mt-*) */
+.tk .mt-hero h1{background:linear-gradient(90deg,#fff 15%,#9fd8ff 50%,#b48cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tk-ham{fill:#ffc94d}
+.tk-ham .h{fill:#b9772a}
+
+.tk-pick{display:flex;flex-direction:column;gap:12px}
+.tk-step{display:flex;align-items:center;gap:6px}
+.tk-step button{min-width:38px;height:42px;padding:0 8px;border-radius:10px;border:1px solid var(--z-stroke);background:rgba(255,255,255,.04);font-size:15px;font-weight:700}
+.tk-step button:hover:not(:disabled){background:rgba(255,255,255,.1)}
+.tk-step button:disabled{opacity:.35;cursor:default}
+.tk-step label{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:42px;padding:0 12px;border-radius:10px;background:rgba(0,0,0,.25);border:1px solid var(--z-stroke)}
+.tk-step label:focus-within{border-color:rgba(61,220,132,.6)}
+.tk-step small{color:var(--z-muted);font-size:13px;font-weight:600}
+.tk-step input{box-sizing:border-box;width:100%;min-width:0;border:0;outline:0;background:none;font-size:20px;font-weight:800;-moz-appearance:textfield}
+.tk-step input::-webkit-inner-spin-button,.tk-step input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+
+.tk-range{--p:0%;-webkit-appearance:none;appearance:none;width:100%;height:8px;margin:2px 0;border-radius:99px;cursor:pointer;
+  background:linear-gradient(90deg,#3ddc84,#5cc8ff) 0/var(--p) 100% no-repeat,rgba(255,255,255,.08)}
+.tk-range::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid #3ddc84;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.tk-range::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid #3ddc84}
+.tk-part{grid-template-columns:92px 1fr auto}
+
+@media (max-width:560px){
+  .tk-step button{min-width:34px;padding:0 6px}
+  .tk-part{grid-template-columns:78px 1fr auto}
+}

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tăng Cấp Thần Khí – Tính Búa Thần Uy · Zatan Gaming</title>
+<meta name="description" content="Tính chính xác số Búa Thần Uy cần để tăng cấp Thần Khí từ cấp hiện tại tới mục tiêu (Lv.1–300), kèm Buff HP/ATK/DEF và Bỏ qua né nhận được.">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css?v=12">
+<link rel="stylesheet" href="../thu-cuoi/css/thu-cuoi.css?v=3">
+<link rel="stylesheet" href="css/than-khi.css?v=1">
+</head>
+<body class="z-home">
+<div class="z-bgfx"></div>
+<div id="z-nav" data-root="../../" data-active="than-khi"></div>
+
+<main class="z-wrap mt tk">
+  <section class="mt-hero">
+    <span class="z-kicker">Công cụ tính</span>
+    <h1>Tăng Cấp Thần Khí</h1>
+    <p>Nhập cấp hiện tại và cấp mục tiêu để biết cần bao nhiêu <b>Búa Thần Uy</b>. Số liệu lấy từ dữ liệu game: Lv.1 đến Lv.300.</p>
+  </section>
+
+  <section class="mt-calc">
+    <div class="mt-in">
+      <div class="mt-box">
+        <h3><i>1</i>Cấp hiện tại</h3>
+        <div class="tk-pick" data-pick="cur"></div>
+        <label class="mt-field">
+          <span>Tiến độ đang có <small id="curMax"></small></span>
+          <input id="prog" type="number" inputmode="numeric" min="0" placeholder="0">
+          <em>Số bên trái trên thanh tiến độ dưới bảng Buff trong game (để trống nếu là 0).</em>
+        </label>
+      </div>
+      <div class="mt-box">
+        <h3><i>2</i>Cấp mục tiêu</h3>
+        <div class="tk-pick" data-pick="tgt"></div>
+        <div class="mt-quick">
+          <button data-q="1">+1 cấp</button><button data-q="10">+10 cấp</button><button data-q="skill">Mốc kỹ năng tiếp</button><button data-q="max">Tối đa Lv.300</button>
+        </div>
+      </div>
+      <div class="mt-box">
+        <h3><i>3</i>Búa Thần Uy đang có <small>không bắt buộc</small></h3>
+        <label class="mt-field">
+          <input id="own" type="number" inputmode="numeric" min="0" placeholder="Ví dụ 37521">
+          <em>Nhập để biết còn thiếu bao nhiêu và với số đang có sẽ lên tới cấp nào.</em>
+        </label>
+      </div>
+    </div>
+    <div class="mt-out" id="out" aria-live="polite"></div>
+  </section>
+
+  <section class="mt-table-sec">
+    <h2 class="mt-label">Bảng tra Lv.1 – 300 <small>· chạm vào một nhóm 10 cấp để xem từng cấp</small></h2>
+    <div class="mt-table" id="table"></div>
+  </section>
+</main>
+
+<footer class="z-footer"><div class="z-wrap"><span>© <span data-year></span> Zatan Gaming</span></div></footer>
+
+<script src="../../assets/js/site.js?v=17"></script>
+<script src="js/data.js?v=2"></script>
+<script src="js/app.js?v=1"></script>
+</body>
+</html>
