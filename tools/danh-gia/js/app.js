@@ -8,11 +8,9 @@
   // Tô màu các con số trong mô tả kỹ năng (10%, 1500%, 15 lần…) cho dễ đọc
   const fmtDesc = s => esc(s).replace(/(\d+(?:[.,]\d+)?\s?%|\d+\s(?:lần|giây))/g, '<b class="dg-num">$1</b>');
   const tierKey = t => t === 'S+' ? 'sp' : t.toLowerCase();
-  const CAT_ICON = {
-    'than-khi': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 3.5l6 6-9 9-4-1-1-4z"/><path d="M4 20l3.5-3.5"/></svg>',
-    'thu-cuoi': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 18c2-5 5-8 10-8l3-4 1 4 3 2-2 2h-3l-2 4"/><path d="M7 18v2M14 18v2"/></svg>',
-    'canh':     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 7C9 3 3 3 2 6c2 0 3 2 2 4 2 0 3 2 2 4 3 0 5-2 6-7z"/><path d="M12 7c3-4 9-4 10-1-2 0-3 2-2 4-2 0-3 2-2 4-3 0-5-2-6-7z"/></svg>',
-  };
+  // icon loại trang bị: icon trong game (assets/img/game)
+  const CAT_IMG = { 'than-khi': 'than-khi', 'thu-cuoi': 'thu-cuoi', 'canh': 'deo-lung' };
+  const CAT_ICON = Object.fromEntries(Object.entries(CAT_IMG).map(([k, f]) => [k, `<img src="../../assets/img/game/${f}.webp" alt="">`]));
 
   const state = { cat: DG_CATS[0].id, cls: DG_CLASSES[0].id, q: '', sort: 'new' };
   const itemsOf = cat => DG_ITEMS.filter(i => i.cat === cat);

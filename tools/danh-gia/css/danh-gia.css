@@ -18,11 +18,12 @@
 .dg-cats button{display:flex;align-items:center;gap:10px;padding:11px 20px;border:0;border-radius:13px;background:none;
   color:var(--z-muted);font-weight:700;font-size:15px;transition:all .2s}
 .dg-cats button:hover{color:var(--z-text);background:rgba(255,255,255,.05)}
-.dg-cats i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(255,255,255,.06)}
+.dg-cats i{width:32px;height:32px;display:grid;place-items:center}
 .dg-cats i svg{width:17px;height:17px}
+.dg-cats i img{max-width:30px;max-height:30px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
 .dg-cats small{min-width:22px;padding:2px 7px;border-radius:999px;font-size:11.5px;background:rgba(255,255,255,.08)}
 .dg-cats button.on{color:#2b1700;background:linear-gradient(135deg,#ffd76a,#ff8a3c);box-shadow:0 8px 24px rgba(255,138,60,.35)}
-.dg-cats button.on i,.dg-cats button.on small{background:rgba(43,23,0,.14)}
+.dg-cats button.on small{background:rgba(43,23,0,.14)}
 
 /* ---------- Chọn hệ ---------- */
 .dg-classes{max-width:1000px;margin:0 auto 22px}
