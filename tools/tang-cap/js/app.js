@@ -18,6 +18,13 @@
     key: '<svg class="tc-ic key" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="6" cy="7" rx="4.3" ry="3.6"/><ellipse cx="6" cy="17" rx="4.3" ry="3.6"/><circle cx="9.5" cy="12" r="2.6"/><rect x="10" y="10.8" width="11" height="2.4" rx="1"/><rect x="18.5" y="8.6" width="3" height="6.8" rx="1"/></svg>',
     ham: '<svg class="tc-ic ham" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3.5" width="12" height="7" rx="1.6" transform="rotate(-35 9 7)"/><rect x="10.3" y="9" width="2.6" height="13" rx="1.2" transform="rotate(-35 11.6 15.5)" class="h"/></svg>',
     coin: '<svg class="tc-ic coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="6.6" class="r"/><path class="f" d="M15.5 6.5c-4 .6-6.6 3.8-7 8.6l-1 2.4 1.6-1.6c4.4-.3 6.4-4.4 6.4-9.4z"/></svg>',
+    ore: '<svg class="tc-ic ore" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15l3-7 6-3 6 2 3 6-2 6-7 2-7-2z"/><path class="l" d="M6 8l4 4 8-5M10 12l-1 9M10 12l11 1"/></svg>',
+    // vé tăng tốc 5 phút: vé cam nghiêng, mũi tên ">>" + "5min"
+    ticket: '<svg class="tc-tix" viewBox="0 0 44 28" aria-hidden="true"><defs><linearGradient id="tixg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0a24a"/><stop offset="1" stop-color="#c8641e"/></linearGradient></defs>'
+      + '<g transform="rotate(-8 22 14)"><path d="M4 5h36a2 2 0 0 1 2 2v4a3 3 0 0 0 0 6v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-4a3 3 0 0 0 0-6V7a2 2 0 0 1 2-2z" fill="url(#tixg)" stroke="#7a3a10" stroke-width="1.4"/>'
+      + '<path d="M7 9.5l4 4.5-4 4.5zM12 9.5l4 4.5-4 4.5z" fill="#ffe14d" stroke="#8a4a10" stroke-width=".8" stroke-linejoin="round"/>'
+      + '<text x="29.5" y="19.2" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="12" fill="#fff" stroke="#6b2f0c" stroke-width="2.2" paint-order="stroke">5<tspan font-size="7">min</tspan></text></g></svg>',
+    clock: '<svg class="tc-ic clock" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path class="l" d="M12 6.5V12l3.8 2.4"/></svg>',
     gem: '<svg class="tc-ic gem" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l5 6-10 12L2 9z"/><path class="l" d="M2 9h20M7 3l5 18M17 3l-5 18M7 3l-1.5 6M17 3l1.5 6"/></svg>',
   };
 
@@ -25,6 +32,37 @@
   const level = lv => ({ max: lv.length - 1, cum: i => lv[i][0], buff: i => lv[i][1], skill: i => lv[i][2],
                          step(i) { return i < this.max ? lv[i + 1][0] - lv[i][0] : 0; } });
   const MOUNT = level(TC_MOUNT), ART = level(TC_ART), FEATHER = level(TC_FEATHER);
+  // Công Nghệ: cấp i = Lv.i (0–999); [tổng Quặng, tổng giây, chỉ số %]
+  const TECH = { max: TC_TECH.length - 1, cum: i => TC_TECH[i][0], sec: i => TC_TECH[i][1], buff: i => TC_TECH[i][2],
+                 step(i) { return i < this.max ? TC_TECH[i + 1][0] - TC_TECH[i][0] : 0; } };
+  // Thời gian: "29 ngày 10 giờ 30 phút" và dạng giờ như trong game "706:30:00"
+  const pad = v => String(v).padStart(2, '0');
+  const hms = s => `${Math.floor(s / 3600)}:${pad(Math.floor(s % 3600 / 60))}:${pad(s % 60)}`;
+  const dur = s => { const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+    return [d && `${n(d)} ngày`, h && `${h} giờ`, m && `${m} phút`].filter(Boolean).join(' ') || '0 phút'; };
+  const parseHms = s => { const p = String(s || '').trim().split(/[:.\s]+/).map(Number);
+    if (!p[0] && p.length < 2 || p.some(x => !Number.isFinite(x) || x < 0)) return null;
+    while (p.length < 3) p.push(0);                       // "20" = 20 giờ, "20:02" = 20 giờ 2 phút
+    return p[0] * 3600 + p[1] * 60 + p[2]; };
+  // Vé tăng tốc nghiên cứu: 1 vé = 5 phút, mua 1 vé = 30 Kim Cương Hồng
+  const TICKET_MIN = 5, TICKET_GEM = 30;
+  function ticketBlock(sec, have) {
+    if (sec <= 0) return '';
+    const need = Math.ceil(sec / (TICKET_MIN * 60));
+    let ownTxt = '';
+    if (have !== null) {
+      const lack = need - have;
+      ownTxt = lack <= 0
+        ? `<p class="ok">✓ ${n(have)} vé đang có là đủ, còn dư <b>${n(-lack)}</b> vé.</p>`
+        : `<p>Dùng hết ${n(have)} vé đang có trừ được ~${n(Math.round(have * TICKET_MIN / 60))} giờ, còn lại <b>${dur(sec - have * TICKET_MIN * 60)}</b>.</p>
+           <p>Mua thêm <b>${n(lack)}</b> vé = <span>${ICON.gem}<b class="pk">${n(lack * TICKET_GEM)}</b></span> Kim Cương Hồng.</p>`;
+    }
+    return `<div class="tt-tix">
+      <small>Tăng tốc hết bằng vé (${TICKET_MIN} phút/vé)</small>
+      <div class="row"><span>${ICON.ticket}<b>${n(need)}</b> vé</span><span class="eq">=</span><span>${ICON.gem}<b class="pk">${n(need * TICKET_GEM)}</b></span></div>
+      <em>${short(need * TICKET_GEM) || n(need * TICKET_GEM)} Kim Cương Hồng nếu mua toàn bộ · ${TICKET_GEM} KC Hồng / 1 vé</em>
+      ${ownTxt}</div>`;
+  }
   const tierOf = i => Math.floor(i / 10) + 1, starOf = i => i % 10 + 1;
   const TABS = {
     'thu-cuoi': {
@@ -61,7 +99,16 @@
       ownEx: 640,
       foot: '3 lông vũ dùng chung một bảng chi phí. "Cả nhóm" = từ cấp đầu nhóm lên cấp đầu nhóm kế tiếp (nhóm cuối: lên Lv.250).',
     },
+    'cong-nghe': {
+      name: 'Công Nghệ', emoji: '⚙️', tr: TECH, icon: ICON.ore, item: 'Quặng', itemFull: 'Quặng',
+      intro: '<span class="tc-note">⚠️ Chỉ tính toán <u>3 mốc cuối cùng</u> trong bảng Công Nghệ</span>'
+        + '<b>ATK · HP · DEF</b> (Lv.0 – 999): tính <b>Quặng</b> và <b>thời gian nghiên cứu</b> cần để lên cấp mục tiêu.',
+      picker: 'tech', gs: 50, group: g => `Lv.${g * 50 + 1}–${Math.min(TECH.max, g * 50 + 50)}`, groupCol: 'Cấp', sub: i => `${i}`,
+      ownEx: 8593400,
+      foot: '3 công nghệ dùng chung một bảng. Mỗi nhóm = nghiên cứu từ cấp đầu nhóm tới cấp cuối nhóm. Thời gian là thời gian gốc trong dữ liệu game, chưa trừ tăng tốc.',
+    },
   };
+  const TECHS = [['a', 'ATK', '#ff7a5c'], ['h', 'HP', '#3ddc84'], ['d', 'DEF', '#5cc8ff']].map((x, j) => [...x, TC_TECH_NAMES[j]]);
   const FEATHERS = [['a', 'ATK', '#ff7a5c'], ['h', 'HP', '#3ddc84'], ['d', 'DEF', '#5cc8ff']];
 
   // Trạng thái riêng từng tab (đổi tab không mất số đã nhập)
@@ -69,6 +116,8 @@
     'thu-cuoi': { cur: 0, prog: 0, tgt: MOUNT.max, own: null },
     'than-khi': { cur: 0, prog: 0, tgt: ART.max, own: null },
     'deo-lung': { f: FEATHERS.map(() => ({ cur: 0, prog: 0, tgt: FEATHER.max })), own: null },
+    // busy = công nghệ đang nghiên cứu cấp tiếp (đã trả Quặng), left = thời gian còn lại (giây)
+    'cong-nghe': { f: TECHS.map(() => ({ cur: 0, tgt: TECH.max })), busy: -1, left: null, own: null, tix: null },
   };
   let tab = 'thu-cuoi';
   const open = {};                              // nhóm đang mở trong bảng tra, theo tab
@@ -79,6 +128,19 @@
     if (TABS[t]) tab = t;
     const q = new URLSearchParams(rest.join('&')), cfg = TABS[tab], st = S[tab];
     const o = toInt(q.get('o')); st.own = o >= 0 ? o : null;
+    if (cfg.picker === 'tech') {
+      const tg = toInt(q.get('t'));
+      TECHS.forEach(([k], j) => {
+        const [c, t2] = (q.get(k) || '').split('.').map(toInt), f = st.f[j];
+        if (c >= 0 && c !== null) f.cur = Math.min(TECH.max, c);
+        const tt = t2 !== null && t2 !== undefined ? t2 : tg;
+        if (tt !== null && tt >= 0) f.tgt = Math.min(TECH.max, tt);
+      });
+      const b = TECHS.findIndex(x => x[0] === q.get('b'));
+      st.busy = b; st.left = b >= 0 ? parseHms(q.get('r')) : null;
+      const v = toInt(q.get('v')); st.tix = v >= 0 ? v : null;
+      return;
+    }
     if (cfg.picker === 'feather') {
       const tg = toInt(q.get('t'));
       FEATHERS.forEach(([k], j) => {
@@ -97,7 +159,11 @@
   }
   function writeHash() {
     const cfg = TABS[tab], st = S[tab], p = new URLSearchParams();
-    if (cfg.picker === 'feather') {
+    if (cfg.picker === 'tech') {
+      st.f.forEach((f, j) => p.set(TECHS[j][0], `${f.cur}.${f.tgt}`));
+      if (st.busy >= 0) { p.set('b', TECHS[st.busy][0]); if (st.left !== null) p.set('r', hms(st.left)); }
+      if (st.tix !== null) p.set('v', st.tix);
+    } else if (cfg.picker === 'feather') {
       st.f.forEach((f, j) => p.set(FEATHERS[j][0], `${f.cur + 1}.${f.prog}.${f.tgt + 1}`));
     } else {
       p.set('c', cfg.fmt(st.cur)); if (st.prog) p.set('p', st.prog); p.set('t', cfg.fmt(st.tgt));
@@ -110,7 +176,7 @@
   const ownBox = (no, cfg) => `
     <div class="mt-box"><h3><i>${no}</i>${cfg.itemFull} đang có <small>không bắt buộc</small></h3>
       <label class="mt-field"><input id="own" type="number" inputmode="numeric" min="0" placeholder="Ví dụ ${cfg.ownEx}">
-        <em>Nhập để biết còn thiếu bao nhiêu${cfg.picker === 'feather' ? '' : ' và với số đang có sẽ lên tới đâu'}.</em></label></div>`;
+        <em>Nhập để biết còn thiếu bao nhiêu${cfg.tr === FEATHER || cfg.tr === TECH ? '' : ' và với số đang có sẽ lên tới đâu'}.</em></label></div>`;
 
   function buildInputs() {
     const cfg = TABS[tab];
@@ -118,7 +184,33 @@
     document.querySelectorAll('#tabs [data-tab]').forEach(b => { const on = b.dataset.tab === tab;
       b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
     let left;
-    if (cfg.picker === 'feather') {
+    if (cfg.picker === 'tech') {
+      left = `
+        <div class="mt-box"><h3><i>1</i>Cấp từng công nghệ</h3>
+          <div class="bk-head tt"><span></span><span>Hiện tại</span><span>Mục tiêu</span></div>
+          ${TECHS.map(([k, name, color, full], j) => `
+          <div class="bk-row tt" style="--fc:${color}">
+            <b class="bk-name" title="${esc(full)}"><i></i>${name}</b>
+            <label><small>Lv.</small><input type="number" inputmode="numeric" min="0" max="${TECH.max}" data-t="${j}:cur" aria-label="${name} cấp hiện tại"></label>
+            <label><small>Lv.</small><input type="number" inputmode="numeric" min="0" max="${TECH.max}" data-t="${j}:tgt" aria-label="${name} cấp mục tiêu"></label>
+          </div>`).join('')}
+          <p class="bk-hint">Cấp hiện tại: số bên trái "96/999" dưới biểu tượng công nghệ.</p>
+          <div class="mt-quick"><span>Mục tiêu cả 3:</span>
+            <button data-tq="1">+1 cấp</button><button data-tq="10">+10 cấp</button><button data-tq="100">+100 cấp</button><button data-tq="eq">Bằng công nghệ cao nhất</button><button data-tq="max">Tối đa Lv.999</button></div>
+        </div>
+        <div class="mt-box"><h3><i>2</i>Đang nghiên cứu <small>không bắt buộc</small></h3>
+          <div class="tt-busy">
+            <label class="sel"><select id="busy" aria-label="Công nghệ đang nghiên cứu">
+              <option value="-1">Không có</option>${TECHS.map((x, j) => `<option value="${j}">${x[1]}</option>`).join('')}</select></label>
+            <label class="tm">${ICON.clock}<input id="left" type="text" inputmode="numeric" placeholder="Còn lại, vd 20:02:30" aria-label="Thời gian còn lại"></label>
+          </div>
+          <em class="bk-hint">Nếu một công nghệ đang chạy (cấp hiện tại + 1): Quặng của cấp đó đã trả nên không tính lại, thời gian lấy theo số còn lại bạn nhập.</em>
+        </div>
+        ${ownBox(3, cfg)}
+        <div class="mt-box"><h3><i>4</i>${ICON.ticket}Vé tăng tốc đang có <small>không bắt buộc</small></h3>
+          <label class="mt-field"><input id="tix" type="number" inputmode="numeric" min="0" placeholder="Ví dụ 11348">
+            <em>1 vé trừ ${TICKET_MIN} phút nghiên cứu, mua 1 vé = ${TICKET_GEM} Kim Cương Hồng. Nhập để biết còn phải mua bao nhiêu vé.</em></label></div>`;
+    } else if (cfg.picker === 'feather') {
       left = `
         <div class="mt-box"><h3><i>1</i>Cấp từng lông vũ</h3>
           <div class="bk-head"><span></span><span>Hiện tại</span><span>Tiến độ</span><span>Mục tiêu</span></div>
@@ -149,7 +241,7 @@
         ${ownBox(3, cfg)}`;
     }
     $('calc').innerHTML = `<div class="mt-in">${left}</div><div class="mt-out" id="out" aria-live="polite"></div>`;
-    $('tableTitle').innerHTML = `Bảng tra ${esc(cfg.name)} <small>· chạm vào một ${cfg.picker === 'tierstar' ? 'bậc để xem từng sao' : 'nhóm 10 cấp để xem từng cấp'}</small>`;
+    $('tableTitle').innerHTML = `Bảng tra ${esc(cfg.name)} <small>· chạm vào một ${cfg.picker === 'tierstar' ? 'bậc để xem từng sao' : `nhóm ${cfg.gs || 10} cấp để xem từng cấp`}</small>`;
     render();
   }
 
@@ -210,6 +302,7 @@
     const cfg = TABS[tab], st = S[tab], tr = cfg.tr;
     setVal($('own'), st.own ?? '');
     if (cfg.picker === 'feather') return renderFeather();
+    if (cfg.picker === 'tech') return renderTech();
     renderPick('cur'); renderPick('tgt');
     const c = st.cur, t = st.tgt;
     if (st.prog > Math.max(0, tr.step(c) - 1)) st.prog = Math.max(0, tr.step(c) - 1);
@@ -301,12 +394,87 @@
     renderTable(); writeHash();
   }
 
+  function renderTech() {
+    const cfg = TABS[tab], st = S[tab], tr = TECH;
+    setVal($('busy'), st.busy);
+    setVal($('tix'), st.tix ?? '');
+    setVal($('left'), st.left !== null ? hms(st.left) : '');
+    $('left').disabled = st.busy < 0;
+    let ore = 0, sec = 0;
+    const lines = st.f.map((f, j) => {
+      setVal(document.querySelector(`[data-t="${j}:cur"]`), f.cur);
+      setVal(document.querySelector(`[data-t="${j}:tgt"]`), f.tgt);
+      let o = 0, s = 0;
+      if (f.tgt > f.cur) {
+        o = tr.cum(f.tgt) - tr.cum(f.cur); s = tr.sec(f.tgt) - tr.sec(f.cur);
+        if (st.busy === j) {                              // cấp cur+1 đang chạy: Quặng đã trả, thời gian = còn lại
+          const lvSec = tr.sec(f.cur + 1) - tr.sec(f.cur);
+          o -= tr.step(f.cur);
+          if (st.left !== null) s += Math.min(st.left, lvSec) - lvSec;
+        }
+      }
+      ore += o; sec += s;
+      return { o, s, f, on: f.tgt > f.cur, name: TECHS[j][1], color: TECHS[j][2] };
+    });
+    const active = lines.filter(l => l.on);
+    const out = $('out');
+    if (!active.length) {
+      out.innerHTML = `<div class="mt-head"><span>Công nghệ ATK · HP · DEF</span></div>
+        <p class="mt-warn">Chọn cấp mục tiêu cao hơn cấp hiện tại cho ít nhất một công nghệ (hoặc bấm nút ở "Mục tiêu cả 3").</p>`;
+      renderTable(); writeHash(); return;
+    }
+    out.innerHTML = `
+      <div class="mt-head">${active.map(l => `<span class="bk-chip" style="--fc:${l.color}">${l.name} Lv.${l.f.cur} → ${l.f.tgt}</span>`).join('')}</div>
+      <div class="mt-need">
+        <small>Quặng cần</small>
+        <div class="mt-big">${ICON.ore}<b>${n(ore)}</b></div>
+        <small class="mt-short">${short(ore)}</small>
+        <div class="tt-time"><small>Thời gian nghiên cứu${active.length > 1 ? ' (cộng cả 3, làm lần lượt)' : ''}</small>
+          <span>${ICON.clock}<b>${dur(sec)}</b></span><em>~${n(Math.round(sec / 3600))} giờ · thời gian gốc, chưa trừ tăng tốc</em></div>
+      </div>
+      ${ticketBlock(sec, st.tix)}
+      ${st.own !== null ? ownBlock(cfg, st.own, ore) : ''}
+      <div class="bk-out">${lines.map(l => `
+        <div class="bk-line tt ${l.on ? '' : 'off'}" style="--fc:${l.color}">
+          <b class="bk-name"><i></i>${l.name}</b>
+          <span>${l.on ? `Lv.${l.f.cur} → <b>${l.f.tgt}</b>` : `Lv.${l.f.cur}`}</span>
+          <span class="st">${n(tr.buff(l.f.cur))}%${l.on ? ` <i>→</i> <b>${n(tr.buff(l.f.tgt))}%</b>` : ''}</span>
+          <span class="cost">${l.on ? `${ICON.ore}${n(l.o)}` : 'giữ nguyên'}</span>
+          ${l.on ? `<span class="tm">${ICON.clock}${dur(l.s)}</span>` : ''}
+        </div>`).join('')}</div>
+      ${partsBlock('Quặng theo công nghệ', active.map(l => [l.name, l.o]))}
+      ${share}`;
+    renderTable(); writeHash();
+  }
+
   /* ---------- Bảng tra (nhóm 10 cấp) ---------- */
   function renderTable() {
     const cfg = TABS[tab], st = S[tab], tr = cfg.tr, hasSkill = !!cfg.skill;
-    const ranges = cfg.picker === 'feather' ? st.f.filter(f => f.tgt > f.cur).map(f => [f.cur, f.tgt]) : st.tgt > st.cur ? [[st.cur, st.tgt]] : [];
+    const ranges = st.f ? st.f.filter(f => f.tgt > f.cur).map(f => [f.cur, f.tgt]) : st.tgt > st.cur ? [[st.cur, st.tgt]] : [];
     const inAny = (a, z) => ranges.some(([c, t]) => z >= c && a <= t);
     const opened = open[tab] || (open[tab] = new Set());
+    if (cfg.picker === 'tech') {
+      // nhóm 50 cấp, cấp 1–999: mỗi dòng = Quặng + thời gian để nghiên cứu cấp đó
+      const gs = cfg.gs, groups = Math.ceil(tr.max / gs);
+      const rows = Array.from({ length: groups }, (_, g) => {
+        const a = g * gs + 1, z = Math.min(tr.max, a + gs - 1), isOpen = opened.has(g);
+        const hitLv = i => ranges.some(([c, t]) => i > c && i <= t);
+        const detail = isOpen ? `<div class="mt-stars-t tt"><div class="sh"><span>Cấp</span><span>Quặng</span><span>Thời gian</span><span>Chỉ số</span></div>${
+          Array.from({ length: z - a + 1 }, (_, k) => { const i = a + k;
+            return `<div class="${hitLv(i) ? 'hit' : ''}"><span>${i}</span><span>${ICON.ore}${n(tr.cum(i) - tr.cum(i - 1))}</span><span>${hms(tr.sec(i) - tr.sec(i - 1))}</span><span>${n(tr.buff(i))}%</span></div>`;
+          }).join('')}</div>` : '';
+        return `<div class="mt-tr ${ranges.some(([c, t]) => z > c && a <= t) ? 'hit' : ''} ${isOpen ? 'open' : ''}">
+          <button data-grp="${g}" aria-expanded="${isOpen}" class="tt">
+            <b>${cfg.group(g)}</b><span>${ICON.ore}${n(tr.cum(z) - tr.cum(a - 1))}</span>
+            <span>${ICON.clock}${dur(tr.sec(z) - tr.sec(a - 1))}</span><span>${n(tr.buff(z))}%</span><i>▾</i>
+          </button>${detail}</div>`;
+      });
+      $('table').innerHTML = `
+        <div class="mt-th tt"><b>Cấp</b><span>Quặng cả nhóm</span><span>Thời gian cả nhóm</span><span>Chỉ số cuối nhóm</span><i></i></div>
+        ${rows.join('')}
+        <p class="mt-foot">${cfg.foot} Khi mở ra: Quặng và thời gian để nghiên cứu riêng cấp đó (giờ:phút:giây như trong game).</p>`;
+      return;
+    }
     const groups = Math.ceil((tr.max + 1) / 10);
     const rows = Array.from({ length: groups }, (_, g) => {
       const a = g * 10, z = Math.min(tr.max, a + 9), b = Math.min(tr.max, a + 10), isOpen = opened.has(g);
@@ -337,7 +505,7 @@
     render();
   }
   document.addEventListener('click', e => {
-    const b = e.target.closest('[data-tab],[data-act],[data-star],[data-q],[data-fq],[data-grp],#share');
+    const b = e.target.closest('[data-tab],[data-act],[data-star],[data-q],[data-fq],[data-tq],[data-grp],#share');
     if (!b) return;
     const st = S[tab], cfg = TABS[tab];
     if (b.dataset.tab) { if (b.dataset.tab !== tab) { tab = b.dataset.tab; buildInputs(); } return; }
@@ -349,6 +517,11 @@
     if (b.dataset.act) { const [w, d] = b.dataset.act.split(':'); return setLevel(w, st[w] + +d); }
     if (b.dataset.star) { const [w, s] = b.dataset.star.split(':'); return setLevel(w, (tierOf(st[w]) - 1) * 10 + +s - 1); }
     if (b.dataset.q) { st.tgt = Math.max(0, Math.min(cfg.tr.max, cfg.quick[+b.dataset.q][1](st.cur))); return render(); }
+    if (b.dataset.tq) {
+      const q = b.dataset.tq, hi = Math.max(...st.f.map(f => f.cur));
+      st.f.forEach(f => { f.tgt = Math.min(TECH.max, q === 'max' ? TECH.max : q === 'eq' ? hi : f.cur + +q); });
+      return render();
+    }
     if (b.dataset.fq) {
       const q = b.dataset.fq, hi = Math.max(...st.f.map(f => f.cur));
       st.f.forEach(f => { f.tgt = Math.min(FEATHER.max, q === 'max' ? FEATHER.max : q === 'eq' ? hi : f.cur + +q); });
@@ -364,6 +537,13 @@
       else if (v >= 1) { const i = Math.min(FEATHER.max, v - 1); if (k === 'cur' && i !== f.cur) f.prog = 0; f[k] = i; }
       return render();
     }
+    if (d.t) {
+      const [j, k] = d.t.split(':'), v = toInt(e.target.value);
+      if (v !== null && v >= 0) st.f[+j][k] = Math.min(TECH.max, v);
+      return render();
+    }
+    if (e.target.id === 'left') { st.left = parseHms(e.target.value); return render(); }
+    if (e.target.id === 'tix') { const v = toInt(e.target.value); st.tix = v >= 0 ? v : null; return render(); }
     if (e.target.id === 'prog') { st.prog = Math.max(0, toInt(e.target.value) || 0); return render(); }
     if (e.target.id === 'own') { const v = toInt(e.target.value); st.own = v >= 0 ? v : null; return render(); }
   });
@@ -371,10 +551,11 @@
     const d = e.target.dataset, st = S[tab];
     if (d.tier) return setLevel(d.tier, (+e.target.value - 1) * 10 + starOf(st[d.tier]) - 1);
     if (d.lv) { setLevel(d.lv, (toInt(e.target.value) || 1) - 1); e.target.value = st[d.lv] + 1; return; }
+    if (e.target.id === 'busy') { st.busy = +e.target.value; if (st.busy < 0) st.left = null; return render(); }
   });
   // rời ô nhập → hiện lại giá trị đã chuẩn hoá
-  document.addEventListener('focusout', e => { if (e.target.matches('input[type=number]')) setTimeout(render); });
-  document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input[type=number]')) e.target.blur(); });
+  document.addEventListener('focusout', e => { if (e.target.matches('input[type=number],#left')) setTimeout(render); });
+  document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input[type=number],#left')) e.target.blur(); });
   addEventListener('hashchange', () => { readHash(); buildInputs(); });
 
   readHash(); buildInputs();

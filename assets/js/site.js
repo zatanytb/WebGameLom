@@ -59,11 +59,11 @@ const SITE = {
     {
       id: 'tang-cap',
       name: 'Tính Toán Tăng Cấp',
-      desc: 'Tính vật phẩm cần để tăng cấp Thú Cưỡi (Dây Cót Vô Hạn), Thần Khí (Búa Thần Uy) và Đeo Lưng (Xu Lông Vũ), kèm chỉ số nhận được.',
+      desc: 'Tính vật phẩm cần để tăng cấp Thú Cưỡi (Dây Cót Vô Hạn), Thần Khí (Búa Thần Uy), Đeo Lưng (Xu Lông Vũ) và Công Nghệ (Quặng + thời gian nghiên cứu).',
       href: 'tools/tang-cap/',
       icon: '📈',
       color: ['#3ddc84', '#5cc8ff'],
-      tags: ['Thú Cưỡi', 'Thần Khí', 'Đeo Lưng'],
+      tags: ['Thú Cưỡi', 'Thần Khí', 'Đeo Lưng', 'Công Nghệ'],
       status: 'live',
     },
     {
