@@ -140,13 +140,14 @@ function downgrade(k){
 
 /* ================== VẼ CÂY ================== */
 const svg=document.getElementById('svg'), board=document.getElementById('board');
-const HOME={x:-860,y:-1080,w:1720,h:1600};   // chừa khoảng trống phía trên cho thanh tab hệ nổi
+const HOME={x:-760,y:-1030,w:1520,h:1560};
+const TREE_TOP=-850;   // mép trên của cây (chữ NHÁNH ĐỎ)   // chừa khoảng trống phía trên cho thanh tab hệ nổi
 let view={...HOME};
 function applyView(){ svg.setAttribute('viewBox',`${view.x} ${view.y} ${view.w} ${view.h}`); placePop(); }
 /* Vị trí từng ô, đo theo ảnh trong game.
    Nhánh vàng / xanh: [xa trung tâm, lệch xuống]. Hình thoi phía trên chạy ra ngoài, hình thoi phía dưới chạy xuống,
    điểm cuối nằm ở góc dưới ngoài cùng. Nhánh đỏ: [lệch ngang, xa trung tâm], đối xứng hướng lên trên. */
-const R0 = 250;   // khoảng cách từ tâm tới ô gốc
+const R0 = 190;   // khoảng cách từ tâm tới ô gốc
 const LAYOUT = [
   // vàng: 1 DEF(dưới) 2 ATK(trên) 3 ST phản kích 4 Trị liệu 5 Kháng Bạo Kích 6 Hồi phục 7 Bỏ Qua Né 8 Bỏ qua liên kích 9 Bay lên
   [[0,0],[160,130],[160,-115],[58,213],[268,203],[257,-15],[265,-210],[165,340],[403,-117],[470,240]],
@@ -160,19 +161,19 @@ function pos(b,[u,v]){
   if(b===2) return [R0+u, v];      // phải
   return [u, -(R0+v)];             // trên
 }
-const R = n=> n.size==='xl'?44 : n.size==='lg'?36 : 28;
+const R = n=> n.size==='xl'?56 : n.size==='lg'?46 : 39;
 let seed=7; const rnd=()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; };
 const STARS=Array.from({length:160},()=>`<circle cx="${(rnd()*2000-1000).toFixed(0)}" cy="${(rnd()*1700-1000).toFixed(0)}" r="${(rnd()*2.2+.4).toFixed(1)}" fill="#fff" opacity="${(rnd()*.6+.2).toFixed(2)}"/>`).join('');
 
 function iconMarkup(k,x,y,r,lit){
   const [,b,i]=parseK(k), ty=typeOf(k);
-  if(ty) return `<g transform="translate(${x-r*.6} ${y-r*.6}) scale(${r*1.2/100})" fill="${lit?'#fff':'#8d9bd0'}"
+  if(ty) return `<g transform="translate(${x-r*.6} ${y-r*.6}) scale(${r*1.2/100})" fill="${lit?'#fff':'#b4c0ee'}"
       stroke="${lit?BRANCH_COLORS[b][1]:'none'}" stroke-width="4">${ICON_PATHS[TYPES[ty].icon]}</g>`;
-  return `<text x="${x}" y="${y+r*.33}" text-anchor="middle" font-size="${r*.95}" font-weight="700" fill="${lit?'#fff':'#8d9bd0'}">?</text>`;
+  return `<text x="${x}" y="${y+r*.33}" text-anchor="middle" font-size="${r*.95}" font-weight="700" fill="${lit?'#fff':'#b4c0ee'}">?</text>`;
 }
 function gradDefs(){
   return BRANCH_COLORS.map((c,b)=>`<radialGradient id="g${b}" cx="40%" cy="30%"><stop offset="0" stop-color="#fffbe8"/><stop offset=".35" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></radialGradient>`).join('')
-    + `<radialGradient id="dark" cx="40%" cy="32%"><stop offset="0" stop-color="#2e3c78"/><stop offset="1" stop-color="#121a42"/></radialGradient>`;
+    + `<radialGradient id="dark" cx="40%" cy="32%"><stop offset="0" stop-color="#3d4f96"/><stop offset="1" stop-color="#1a2558"/></radialGradient>`;
 }
 
 function render(){
@@ -190,8 +191,8 @@ function render(){
          <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col[0]}" stroke-width="5" stroke-linecap="round"/>`
       : `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#2a3670" stroke-width="4" stroke-linecap="round"/>`;
     TPL.edges.forEach(([a,c])=>{ edges+=line(P[a][0],P[a][1],P[c][0],P[c][1], lvl(K(t,b,a))>0 && lvl(K(t,b,c))>0); });
-    const a=ANGLES[b]*Math.PI/180;
-    edges+=line(Math.cos(a)*175,Math.sin(a)*175,P[0][0],P[0][1], lvl(K(t,b,0))>0);
+    const a=ANGLES[b]*Math.PI/180, d=b===1?26:86;   // nối từ nhãn Điểm cuối ở giữa
+    edges+=line(Math.cos(a)*d,Math.sin(a)*d,P[0][0],P[0][1], lvl(K(t,b,0))>0);
 
     let bSpent=0;
     TPL.nodes.forEach((n,i)=>{
@@ -202,29 +203,26 @@ function render(){
       nodes+=`<g class="node${!open&&!c?' locked':''}" data-k="${k}" style="cursor:pointer">
         ${sel?`<circle cx="${x}" cy="${y}" r="${r+16}" fill="${col[0]}" opacity=".55" filter="url(#glow)"/>`:''}
         ${can?`<circle class="halo" cx="${x}" cy="${y}" r="${r+7}" fill="none" stroke="${col[0]}"/>`:''}
-        <circle cx="${x}" cy="${y}" r="${r+7}" fill="#070c22" stroke="#1d2856" stroke-width="5"/>
+        <circle cx="${x}" cy="${y}" r="${r+7}" fill="#0b1230" stroke="#1d2856" stroke-width="5"/>
+        ${c?'':`<circle cx="${x}" cy="${y}" r="${r+4.5}" fill="none" stroke="#e0566e" stroke-opacity=".8" stroke-width="1.6"/>`}
         ${c?`<circle cx="${x}" cy="${y}" r="${r+7}" fill="none" stroke="${col[0]}" stroke-width="5" stroke-linecap="round"
           stroke-dasharray="${C*c/m} ${C}" transform="rotate(-90 ${x} ${y})"/>`:''}
-        <circle class="core" cx="${x}" cy="${y}" r="${r}" fill="${c>0?`url(#g${b})`:'url(#dark)'}" stroke="${c>0?'rgba(255,255,255,.85)':can?col[1]:'#2b3768'}" stroke-width="2.5"/>
+        <circle class="core" cx="${x}" cy="${y}" r="${r}" fill="${c>0||can?`url(#g${b})`:'url(#dark)'}" fill-opacity="${c>0?1:can?.72:1}" stroke="${c>0?'rgba(255,255,255,.85)':can?col[1]:'#2b3768'}" stroke-width="2.5"/>
         ${iconMarkup(k,x,y,r,c>0)}
         ${can ? `<circle cx="${x+r*.74}" cy="${y-r*.74}" r="7.5" fill="#ff4d5e" stroke="#0a1030" stroke-width="3"/>`:''}
-        <rect x="${x-29}" y="${y+r+10}" width="58" height="24" rx="12" fill="${full?col[0]:'#0a1030'}" fill-opacity="${full?1:.85}" stroke="${full?'none':'#2a3670'}"/>
-        <text x="${x}" y="${y+r+27}" text-anchor="middle" font-size="15" font-weight="700" fill="${full?'#1a1200':c?'#fff':'#8b96c4'}">${c}/${m}</text>
+        <rect x="${x-33}" y="${y+r+10}" width="66" height="26" rx="13" fill="${full?col[0]:'#0a1030'}" fill-opacity="${full?1:.85}" stroke="${full?'none':'#2a3670'}"/>
+        <text x="${x}" y="${y+r+28}" text-anchor="middle" font-size="17" font-weight="700" fill="${full?'#1a1200':c?'#fff':'#8b96c4'}">${c}/${m}</text>
       </g>`;
     });
     const end = b===1 ? pos(1,[0,610]) : pos(b,[130,480]);
     labels+=`<g transform="translate(${end[0]} ${end[1]})">
-      <text text-anchor="middle" font-size="24" font-weight="800" letter-spacing="3" fill="${col[0]}">${BRANCH_NAMES[b].toUpperCase()}</text>
-      <text y="28" text-anchor="middle" font-size="16" font-weight="600" fill="#9aa6d6">${fmt(bSpent)} Xu</text></g>`;
+      <text text-anchor="middle" font-size="30" font-weight="800" letter-spacing="3" fill="${col[0]}">${BRANCH_NAMES[b].toUpperCase()}</text>
+      <text y="32" text-anchor="middle" font-size="20" font-weight="600" fill="#9aa6d6">${fmt(bSpent)} Xu</text></g>`;
   }
   const fu=finalsUsed();
-  const hub=`<circle r="190" fill="url(#hubGlow)"/>
-    <circle r="168" fill="url(#hub)" stroke="rgba(255,255,255,.75)" stroke-width="3"/>
-    <circle r="148" fill="none" stroke="#c9dbff" stroke-width="1.5" stroke-dasharray="3 9" opacity=".5"/>
-    <polygon points="0,-62 54,-31 54,31 0,62 -54,31 -54,-31" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.7)" stroke-width="2.5"/>
-    <text y="20" text-anchor="middle" font-size="56" fill="#fff">${TABS[t].icon}</text>
-    <text y="-92" text-anchor="middle" font-size="15" font-weight="700" letter-spacing="2" fill="#dce4ff">THIÊN PHÚ CUỐI CÙNG</text>
-    <text y="104" text-anchor="middle" font-size="16" font-weight="700" fill="${fu>=MAX_FINALS?'#ffc94d':'#dce4ff'}">Điểm cuối ${fu}/${MAX_FINALS}</text>`;
+  const hub=`<rect x="-86" y="-26" width="172" height="52" rx="26" fill="#0c1336" fill-opacity=".92"
+      stroke="${fu>=MAX_FINALS?'#ffc94d':'rgba(200,215,255,.45)'}" stroke-width="2.5"/>
+    <text y="9" text-anchor="middle" font-size="24" font-weight="800" fill="${fu>=MAX_FINALS?'#ffc94d':'#e6ecff'}">Điểm cuối ${fu}/${MAX_FINALS}</text>`;
   svg.innerHTML=defs+`<g>${STARS}</g>`+rings+edges+hub+nodes+labels;
   renderTabs(); renderPlans(); renderXu(); applyView(); renderPop(); save();
 }
@@ -389,7 +387,10 @@ document.getElementById('zin').onclick=()=>zoom(1/1.25);
 document.getElementById('zout').onclick=()=>zoom(1.25);
 // Điện thoại dọc: đẩy cây lên cao hơn một chút để tấm thông tin ở đáy không che các ô
 function homeView(){ view={...HOME};
-  if(SHEET.matches){ const r=svg.getBoundingClientRect(); if(r.width) view.y+=Math.min(90,r.height*.12)*Math.max(HOME.w/r.width,HOME.h/r.height); } }
+  // Điện thoại: cây vừa khít bề ngang, bắt đầu ngay dưới thanh tab + nút Lv5 UP (bảng cao theo cây, không kéo dài theo màn hình)
+  if(SHEET.matches){ const r=svg.getBoundingClientRect(), tb=document.querySelector('#board .toolbar');
+    if(r.width){ const s=r.width/HOME.w, top=tb ? tb.getBoundingClientRect().bottom-r.top+4 : 0;
+      view={x:HOME.x, w:HOME.w, y:TREE_TOP-top/s, h:r.height/s}; } } }
 homeView(); applyView();
 document.getElementById('zfit').onclick=()=>{ homeView(); applyView(); };
 

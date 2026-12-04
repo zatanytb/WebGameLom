@@ -133,12 +133,12 @@
 
   /* ---------- Bảng cây ---------- */
   #board{position:relative;flex:1;min-height:480px;margin:0 20px 20px;overflow:hidden;border-radius:22px;border:1px solid var(--stroke);
-    background:radial-gradient(circle at 50% 46%,#26337a 0%,#151f52 32%,#0a1030 70%,#070b1f 100%);box-shadow:inset 0 0 120px rgba(0,0,0,.5)}
+    background:radial-gradient(circle at 50% 46%,#3546a0 0%,#22307a 34%,#151f55 72%,#0f1740 100%);box-shadow:inset 0 0 100px rgba(0,0,0,.35)}
   #svg{width:100%;height:100%;display:block;touch-action:none;user-select:none;cursor:grab;font-family:var(--font)}
   #svg.panning{cursor:grabbing}
   .node .core{transition:filter .15s}
   .node:hover .core{filter:brightness(1.25)}
-  .node.locked{opacity:.55}
+  .node.locked{opacity:.75}
   .node.locked:hover{opacity:.8}
   @keyframes pulse{0%{opacity:.75;stroke-width:3}100%{opacity:0;stroke-width:14}}
   .node .halo{animation:pulse 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
@@ -266,8 +266,8 @@
     .stat input{font-size:16px;padding:2px 6px}
     .bar{margin-top:5px;height:5px}
     .dots{margin-top:5px} .dots i{width:13px;height:13px}
-    /* Bảng cây cao gần bằng màn hình (vẫn chừa mép trên để vuốt cuộn trang) */
-    #board{flex:none;height:calc(100vh - 96px);height:calc(100svh - 96px);min-height:440px;border-radius:18px}
+    /* Bảng cây cao theo bề ngang màn hình (vừa khít cây), tối đa bằng màn hình */
+    #board{flex:none;height:calc((100vw - 24px)*.97 + 150px);max-height:calc(100vh - 96px);max-height:calc(100svh - 96px);min-height:0;border-radius:18px}
     nav.tabs.floating{left:8px;right:8px;top:8px;overflow:visible;gap:3px;padding:3px;border-radius:12px}
     /* 4 tab hệ luôn hiện đủ 1 hàng: chia đều, icon nằm trên chữ */
     nav.tabs.floating button{flex:1 1 auto;min-width:0;flex-direction:column;justify-content:center;gap:3px;padding:5px 2px;border-radius:9px;
