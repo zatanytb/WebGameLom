@@ -62,6 +62,17 @@ const SITE = {
       status: 'live',
     },
     {
+      id: 'pet-bay',
+      name: 'Thú Cưng Bay',
+      desc: 'Thư viện Thú Cưng Bay: kỹ năng theo từng bậc, dòng chỉ số bị động có thể ra, xếp hạng pet và dòng nên chọn theo hệ. Máy tính lai tạo và tra ngược cặp lai ra con mình muốn.',
+      href: 'tools/pet-bay/',
+      icon: '🪽',
+      img: 'assets/img/tools/pet-bay.webp',
+      color: ['#7fe3ff', '#b57dff'],
+      tags: ['Thư viện', 'Xếp hạng theo hệ', 'Lai tạo', 'Dòng chỉ số'],
+      status: 'live',
+    },
+    {
       id: 'tuoi-server',
       name: 'Tuổi Server',
       desc: 'Tra server mở ngày nào, đã mở bao lâu và các server đã gộp vào. Công cụ của lomguide.com, có hướng dẫn tiếng Việt.',

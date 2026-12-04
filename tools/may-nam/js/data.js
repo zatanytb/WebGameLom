@@ -66,8 +66,7 @@ const MN_ITEMS = {
   'xe': {
     name: 'Mô Tô Tự Động', rarity: 'pink', sprite: [41, 1076], icon: 'img/icons/xe.png', type: 'Thú cưỡi',
     scene: 'img/xe.jpg', skillIcon: 'img/xe-skill.png',
-    // Câu cuối bị che trong ảnh → cần bổ sung phần sau "làm mới thời gian…"
-    skill: { name: 'Thời Khắc Điên Cuồng', desc: 'Cứ kích hoạt 1 lần phản kích sẽ tăng 10% ST phản kích toàn trận, duy trì 3s (Giới hạn 30%), kích hoạt phản kích trong thời gian duy trì sẽ làm mới thời gian…' },
+    skill: { name: 'Thời Khắc Điên Cuồng', desc: 'Cứ kích hoạt 1 lần phản kích sẽ tăng 10% ST phản kích toàn trận, duy trì 3s (Giới hạn 30%), kích hoạt phản kích trong thời gian duy trì sẽ làm mới thời gian hiệu quả' },
     own: [{ stat: 'HP toàn trận', from: '0%', to: '10%' }],
   },
   'liem': {
@@ -76,17 +75,16 @@ const MN_ITEMS = {
     skill: { name: 'Tiên Nhân Thượng Đỉnh', desc: 'Khi chịu ST chí mạng, Miễn Tử 3 giây, sau khi trạng thái Miễn Tử kết thúc lập tức hồi phục 10% HP tối đa' },
     own: [{ stat: 'HP toàn trận', from: '0%', to: '10%' }],
   },
-  // ----- Chưa có thông tin: khung đỏ -----
   'phi-thuyen': {
     name: 'Phi Hành Khí Tinh Vân', rarity: 'pink', sprite: [655, 260], icon: 'img/icons/phi-thuyen.png', type: 'Thú cưỡi',
     scene: 'img/phi-thuyen.jpg', skillIcon: 'img/phi-thuyen-skill.png',
-    skill: { name: 'Hộ Vệ Ngân Hà', desc: 'Sau khi bắt đầu chiến đấu, cứ cách 11s sẽ nhận Khiên bằng 10% HP tối đa, duy trì 8s, thời gian duy trì Khiên nhận 6% Giảm ST. Sau khi Khiên biến mất…' },
+    skill: { name: 'Hộ Vệ Ngân Hà', desc: 'Sau khi bắt đầu chiến đấu, cứ cách 11s sẽ nhận Khiên bằng 10% HP tối đa, duy trì 8s, thời gian duy trì Khiên nhận 6% Giảm ST. Sau khi Khiên biến mất, làm sạch và tăng thêm 3% Giảm ST và 3% ATK, duy trì đến khi kết thúc chiến đấu, tối đa cộng dồn 3 lần (sau khi bắt đầu chiến đấu thi triển ngay 1 lần)' },
     own: [{ stat: 'DEF toàn trận', from: '0%', to: '10%' }],
   },
   'cao': {
     name: 'Tư Duyên', rarity: 'pink', sprite: [655, 396], icon: 'img/icons/cao.png', type: 'Thú cưỡi',
     scene: 'img/cao.jpg', skillIcon: 'img/cao-skill.png',
-    skill: { name: 'Duyên Kiếp', desc: 'Cứ cách 11 giây, bắn 3 Cáo Lửa tấn công kẻ địch ngẫu nhiên (cùng 1 mục tiêu có thể bị đánh trúng nhiều lần), khiến mục tiêu bị đánh trúng chịu ST…' },
+    skill: { name: 'Duyên Kiếp', desc: 'Cứ cách 11 giây, bắn 3 Cáo Lửa tấn công kẻ địch ngẫu nhiên (cùng 1 mục tiêu có thể bị đánh trúng nhiều lần), khiến mục tiêu bị đánh trúng chịu ST bằng 6% HP hiện tại (bỏ qua Miễn ST), đồng thời khiến tất cả hiệu quả Hồi HP của mục tiêu giảm 32%, duy trì 5 giây (sau khi bắt đầu chiến đấu thi triển ngay 1 lần)' },
     own: [{ stat: 'DEF toàn trận', from: '0%', to: '10%' }],
   },
   'ky-lan': {
@@ -116,31 +114,31 @@ const MN_ITEMS = {
   'canh': {
     name: 'Xương Thú Dật Phong', rarity: 'red', sprite: [95, 464], icon: 'img/icons/canh.png', type: 'Đeo Lưng',
     scene: 'img/canh.jpg', skillIcon: 'img/canh-skill.png',
-    skill: { name: 'Xương Thú Dật Phong', desc: 'Sau khi bắt đầu chiến đấu, khiến tất cả đồng hành của bản thân mỗi lần đánh thường sẽ tăng…' },
+    skill: { name: 'Xương Thú Dật Phong', desc: 'Sau khi bắt đầu chiến đấu, khiến tất cả đồng hành của bản thân mỗi lần đánh thường sẽ tăng 1.5% hệ số ST đồng hành của bản thân, tối đa cộng dồn 10 lần, mỗi đồng hành được tính độc lập.' },
     own: [{ stat: 'DEF toàn trận', from: '0%', to: '10%' }],
   },
   'qua-cau': {
     name: 'Pháp Hoàn Cầu Vồng', rarity: 'red', sprite: [149, 464], icon: 'img/icons/qua-cau.png', type: 'Đeo Lưng',
     scene: 'img/qua-cau.jpg', skillIcon: 'img/qua-cau-skill.png',
-    skill: { name: 'Lưu Quang Rực Rỡ', desc: 'Nhận 10% tỷ lệ Bạo Kích Kỹ Năng. Sau khi bắt đầu chiến đấu, cứ cách 4 giây khiến lần tiếp theo…' },
+    skill: { name: 'Lưu Quang Rực Rỡ', desc: 'Nhận 10% tỷ lệ Bạo Kích Kỹ Năng. Sau khi bắt đầu chiến đấu, cứ cách 4 giây khiến lần tiếp theo kích hoạt Bạo Kích Kỹ Năng thời gian CD của tất cả kỹ năng chủ động giảm 1 giây, và tăng thêm 4% ST Bạo Kích Kỹ Năng cuối cùng, duy trì đến khi chiến đấu kết thúc, tối đa cộng dồn 5 lần.' },
     own: [{ stat: 'Tấn công toàn trận', from: '0%', to: '10%' }],
   },
   'vong-hoa': {
     name: 'Khoá Cốt Long', rarity: 'red', sprite: [203, 464], icon: 'img/icons/vong-hoa.png', type: 'Đeo Lưng',
     scene: 'img/vong-hoa.jpg', skillIcon: 'img/vong-hoa-skill.png',
-    skill: { name: 'Long Nhãn Khốn Cảnh', desc: 'Sau khi bắt đầu chiến đấu, cứ cách 11 giây gây 2000% ST Kỹ Năng, 800% ST Liên Kích hiện tại…' },
+    skill: { name: 'Long Nhãn Khốn Cảnh', desc: 'Sau khi bắt đầu chiến đấu, cứ cách 11 giây gây 2000% ST Kỹ Năng, 800% ST Liên Kích hiện tại và 800% ST Phản Kích hiện tại, và khiến ST Kỹ Năng, ST Liên Kích và ST Phản Kích mục tiêu phải chịu tăng 4%, tối đa cộng dồn 3 lần (sau khi trận chiến bắt đầu, thi triển ngay 1 lần)' },
     own: [{ stat: 'DEF toàn trận', from: '0%', to: '10%' }],
   },
   'mat-trang': {
     name: 'Ánh Trăng Rực Rỡ', rarity: 'red', sprite: [203, 328], icon: 'img/icons/mat-trang.png', type: 'Đeo Lưng',
     scene: 'img/mat-trang.jpg', skillIcon: 'img/mat-trang-skill.png',
-    skill: { name: 'Trăng Tròn Trăng Khuyết', desc: 'Từ 0 đến 15 giây, mỗi giây tăng 3% tất cả hiệu quả hồi phục HP, 1% ATK, 2% DEF. Từ 15 đến 30 giây…' },
+    skill: { name: 'Trăng Tròn Trăng Khuyết', desc: 'Từ 0 đến 15 giây, mỗi giây tăng 3% tất cả hiệu quả hồi phục HP, 1% ATK, 2% DEF. Từ 15 đến 30 giây, mỗi giây giảm 3% tất cả hiệu quả hồi phục HP, 1% ATK, 2% DEF. Mỗi 30 giây lặp lại một lần.' },
     own: [{ stat: 'HP toàn trận', from: '0%', to: '10%' }],
   },
   'ca-xanh': {
     name: 'Hổ Giam Cầm Tức Giận', rarity: 'red', sprite: [149, 328], icon: 'img/icons/ca-xanh.png', type: 'Đeo Lưng',
     scene: 'img/ca-xanh.jpg', skillIcon: 'img/ca-xanh-skill.png',
-    skill: { name: 'Thần Thú Giáng Uy', desc: 'Cứ mất 5% HP, có 40% tỷ lệ gây cho mục tiêu trong phạm vi 400% ST Kỹ Năng, 160% ST Liên Kích hiện tại…' },
+    skill: { name: 'Thần Thú Giáng Uy', desc: 'Cứ mất 5% HP, có 40% tỷ lệ gây cho mục tiêu trong phạm vi 400% ST Kỹ Năng, 160% ST Liên Kích hiện tại, 160% ST Phản Kích hiện tại và ST bằng 1% HP tối đa của mục tiêu. Cứ mất 10% HP, có 60% tỷ lệ gây cho mục tiêu trong phạm vi 600% ST Kỹ Năng, 240% ST Liên Kích hiện tại, 240% ST Phản Kích hiện tại và ST bằng 1% HP tối đa của mục tiêu. Cứ mất 20% HP, có 100% tỷ lệ gây cho mục tiêu trong phạm vi 1000% ST Kỹ Năng, 400% ST Liên Kích hiện tại, 400% ST Phản Kích hiện tại và ST bằng 2% HP tối đa của mục tiêu' },
     own: [{ stat: 'DEF toàn trận', from: '0%', to: '10%' }],
   },
   // Vật phẩm tự chọn: không có ảnh khung cảnh → web tự vẽ bảng, liệt kê các lựa chọn

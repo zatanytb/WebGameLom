@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thú Cưng Bay – Thư viện, dòng chỉ số và máy tính lai tạo · Zatan Gaming</title>
+<meta name="description" content="Xếp hạng Thú Cưng Bay và dòng nên chọn cho từng hệ (Kiếm, Rìu, Cung, Nỏ, Thú Vương, Linh Tôn, Pháp Sư). Tra cứu toàn bộ Thú Cưng Bay: kỹ năng chủ động theo từng bậc, chỉ số cơ bản, các dòng chỉ số bị động có thể ra và tỷ lệ. Máy tính lai tạo: chọn 2 Thú Cưng Bay để xem tỷ lệ ra con, hoặc tra ngược cặp nào lai ra con mình muốn. Số liệu lấy từ dữ liệu game.">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css?v=14">
+<link rel="stylesheet" href="css/pet-bay.css?v=6">
+</head>
+<body class="z-home">
+<div class="z-bgfx"></div>
+<div id="z-nav" data-root="../../" data-active="pet-bay"></div>
+
+<main class="z-wrap pb">
+  <section class="pb-hero">
+    <span class="z-kicker">Công cụ</span>
+    <h1>Thú Cưng Bay</h1>
+    <p>Xem <b>xếp hạng Thú Cưng Bay</b> và <b>dòng nên chọn</b> cho từng hệ, tra kỹ năng theo bậc, Trái Chanh Vàng tăng cấp,
+      các dòng chỉ số mỗi con có thể ra, và tính <b>tỷ lệ lai tạo</b> – chọn 2 con xem ra gì, hoặc tra ngược cặp nào ra con mình muốn.</p>
+    <nav class="pb-tabs" id="tabs" role="tablist" aria-label="Mục">
+      <button data-tab="thu-vien" role="tab">📖 Thư viện</button>
+      <button data-tab="xep-hang" role="tab">🏆 Xếp hạng</button>
+      <button data-tab="lai-tao" role="tab">🥚 Lai tạo</button>
+      <button data-tab="dong" role="tab">✨ Dòng chỉ số</button>
+    </nav>
+  </section>
+
+  <!-- Thư viện -->
+  <section class="pb-pane" id="p-thu-vien" hidden>
+    <div class="pb-tools">
+      <label class="pb-search"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="Tìm tên hoặc kỹ năng…" aria-label="Tìm Thú Cưng Bay"></label>
+      <div class="pb-filter" id="fq" role="group" aria-label="Phẩm chất"></div>
+      <div class="pb-filter" id="fs" role="group" aria-label="Loại"></div>
+      <span class="pb-count" id="count"></span>
+    </div>
+    <div class="pb-grid" id="grid"></div>
+    <p class="pb-tip">Bấm vào Thú Cưng Bay để xem kỹ năng, chỉ số và các dòng bị động có thể ra.</p>
+    <h2 class="pb-h2">Ấp trứng</h2>
+    <div class="pb-eggs" id="eggs"></div>
+  </section>
+
+  <!-- Xếp hạng -->
+  <section class="pb-pane" id="p-xep-hang" hidden>
+    <div class="pb-classes" id="classes" role="group" aria-label="Hệ"></div>
+    <div class="pb-board" id="board"></div>
+    <h2 class="pb-h2" id="linesTitle"></h2>
+    <div class="pb-board" id="lines"></div>
+    <div class="pb-einfo pb-linfo" id="linfo" hidden></div>
+  </section>
+
+  <!-- Lai tạo -->
+  <section class="pb-pane" id="p-lai-tao" hidden>
+    <div class="pb-card">
+      <h2 class="pb-h2 in">Chọn 2 Thú Cưng Bay</h2>
+      <div class="pb-pair">
+        <div class="pb-pick" id="pickA"></div>
+        <span class="pb-x">✕</span>
+        <div class="pb-pick" id="pickB"></div>
+      </div>
+      <div class="pb-res" id="res"></div>
+      <div class="pb-num">
+        <h3>Số dòng chỉ số của con</h3>
+        <div class="pb-numsel">
+          <label>Bố <select id="nA"></select></label>
+          <label>Mẹ <select id="nB"></select></label>
+        </div>
+        <div id="numres"></div>
+      </div>
+    </div>
+
+    <div class="pb-card">
+      <h2 class="pb-h2 in">Tra ngược: muốn ra con nào?</h2>
+      <div class="pb-pick wide" id="pickT"></div>
+      <div id="rev"></div>
+    </div>
+
+    <details class="pb-card pb-more">
+      <summary>Thời gian bồi dưỡng &amp; thời gian chờ</summary>
+      <div id="times"></div>
+    </details>
+  </section>
+
+  <!-- Dòng chỉ số -->
+  <section class="pb-pane" id="p-dong" hidden>
+    <div class="pb-tools">
+      <label class="pb-search"><span aria-hidden="true">🔍</span><input id="qe" type="search" placeholder="Tìm dòng chỉ số… (vd: liên kích, phản kích)" aria-label="Tìm dòng chỉ số"></label>
+      <div class="pb-filter" id="fc" role="group" aria-label="Màu dòng"></div>
+      <span class="pb-count" id="ecount"></span>
+    </div>
+    <div class="pb-ents" id="ents"></div>
+  </section>
+
+  <div class="pb-modal" id="modal" hidden>
+    <div class="pb-back" data-close></div>
+    <div class="pb-sheet" id="sheet" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <div class="pb-picker" id="picker" hidden>
+    <div class="pb-back" data-pclose></div>
+    <div class="pb-psheet" role="dialog" aria-modal="true" aria-label="Chọn Thú Cưng Bay">
+      <div class="pb-phead"><b id="ptitle">Chọn Thú Cưng Bay</b><button class="pb-xbtn" data-pclose aria-label="Đóng">✕</button></div>
+      <div class="pb-pgrid" id="pgrid"></div>
+    </div>
+  </div>
+</main>
+
+<footer class="z-footer"><div class="z-wrap"><span>© <span data-year></span> Zatan Gaming</span></div></footer>
+
+<script src="../../assets/js/site.js?v=28"></script>
+<script src="js/data.js?v=2"></script>
+<script src="js/tier.js?v=8"></script>
+<script src="js/app.js?v=12"></script>
+</body>
+</html>
