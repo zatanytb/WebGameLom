@@ -7,6 +7,7 @@
 const SITE = {
   name: 'Zatan Gaming',
   youtube: 'https://www.youtube.com/@Zatan-Gaming',
+  facebook: 'https://www.facebook.com/zatan.gaming/',
   zalo: 'https://zalo.me/0364313062',
   zaloPhone: '0364 313 062',
   zaloGroup: 'https://zalo.me/g/wqtbfm932',   // nhóm cộng đồng Zalo

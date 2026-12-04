@@ -185,3 +185,4 @@ a.z-card:hover::before{opacity:1}
 .z-menu i.img{width:40px;height:40px;border-radius:11px}
 .z-card-ic.img{width:64px;height:64px;border-radius:17px;font-style:normal}
 .z-menu .soon i.img img{filter:grayscale(.5) brightness(.8)}
+.z-btn.fb{border-color:transparent;color:#fff;background:linear-gradient(135deg,#3b8bff,#1660d8);box-shadow:0 10px 30px rgba(24,119,242,.35)}
