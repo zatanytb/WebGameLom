@@ -14,7 +14,7 @@
     'canh':     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 7C9 3 3 3 2 6c2 0 3 2 2 4 2 0 3 2 2 4 3 0 5-2 6-7z"/><path d="M12 7c3-4 9-4 10-1-2 0-3 2-2 4-2 0-3 2-2 4-3 0-5-2-6-7z"/></svg>',
   };
 
-  const state = { cat: DG_CATS[0].id, cls: DG_CLASSES[0].id };
+  const state = { cat: DG_CATS[0].id, cls: DG_CLASSES[0].id, q: '', sort: 'new' };
   const itemsOf = cat => DG_ITEMS.filter(i => i.cat === cat);
   const clsOf = id => DG_CLASSES.find(c => c.id === id);
   const catOf = id => DG_CATS.find(c => c.id === id);
@@ -36,9 +36,18 @@
       <button class="${c.id === state.cls ? 'on' : ''}" data-cls="${c.id}" style="--cc:${c.color}"><i></i>${c.name}</button>`).join('');
   }
 
+  // icon: false = chưa có ảnh kỹ năng → ô giữ chỗ;  art: false = chưa có ảnh lớn → dùng ảnh kỹ năng thay
+  const skillImg = it => it.icon === false
+    ? `<i class="dg-noimg" aria-hidden="true">${esc(it.name.charAt(0))}</i>`
+    : `<img src="img/${it.id}-skill.png" alt="" loading="lazy">`;
+  const artImg = (it, alt = '') => it.art === false
+    ? (it.icon === false ? `<i class="dg-noimg big" aria-hidden="true">${esc(it.name.charAt(0))}</i>`
+                         : `<img class="fb" src="img/${it.id}-skill.png" alt="${esc(alt)}" loading="lazy">`)
+    : `<img src="img/${it.id}.jpg" alt="${esc(alt)}" loading="lazy">`;
+
   const tile = it => `
     <button class="dg-tile" data-item="${it.id}" title="${esc(it.name)}">
-      <img src="img/${it.id}-skill.png" alt="" loading="lazy"><span>${esc(it.name)}</span></button>`;
+      ${skillImg(it)}<span>${esc(it.name)}</span></button>`;
 
   function renderBoard() {
     const list = itemsOf(state.cat), cls = clsOf(state.cls);
@@ -58,16 +67,39 @@
   }
 
   const badge = t => t ? `<b class="dg-badge t-${tierKey(t)}">${t}</b>` : '<b class="dg-badge t-none">–</b>';
+  // Món mới ra trước (theo release 'YYYY-MM-DD'); món không có ngày (món gốc) xuống cuối, giữ thứ tự sẵn có
+  const today = new Date().toISOString().slice(0, 10);
+  const byNewest = list => list.map((it, i) => [it, i])
+    .sort(([a, i], [b, j]) => (b.release || '').localeCompare(a.release || '') || i - j).map(([it]) => it);
+  const relLabel = it => {
+    if (!it.release) return '';
+    const [y, m, d] = it.release.split('-');
+    return it.release > today ? `<span class="dg-rel soon">Sắp ra · ${d}/${m}/${y}</span>`
+                              : `<span class="dg-rel">${d}/${m}/${y}</span>`;
+  };
+  // Tìm theo tên: bỏ dấu + không phân biệt hoa thường ("soi lua" khớp "Sói Ma Lửa Cháy")
+  const fold = s => String(s).replace(/[đĐ]/g, 'd').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const SORTS = {
+    new: byNewest,
+    old: list => byNewest(list).reverse(),
+    name: list => [...list].sort((a, b) => a.name.localeCompare(b.name, 'vi')),
+  };
   function renderCards() {
     $('allName').textContent = catOf(state.cat).name;
-    $('cards').innerHTML = itemsOf(state.cat).map(it => `
+    const all = itemsOf(state.cat);
+    const words = fold(state.q).split(/\s+/).filter(Boolean);
+    const list = SORTS[state.sort](all.filter(it => { const n = fold(it.name); return words.every(w => n.includes(w)); }));
+    $('count').textContent = words.length ? `${list.length} / ${all.length} trang bị` : `${all.length} trang bị`;
+    document.querySelectorAll('#sort [data-sort]').forEach(b => b.classList.toggle('on', b.dataset.sort === state.sort));
+    $('cards').innerHTML = list.map(it => `
       <button class="dg-card" data-item="${it.id}">
-        <div class="dg-card-art"><img src="img/${it.id}.jpg" alt="" loading="lazy"></div>
+        <div class="dg-card-art">${artImg(it)}${relLabel(it)}</div>
         <div class="dg-card-body">
           <h3>${esc(it.name)}</h3>
           <p class="dg-own">${esc(it.own.stat)} <b>+${esc(it.own.value)}</b></p>
           <div class="dg-mini">${DG_CLASSES.map(c => `<span class="${c.id === state.cls ? 'on' : ''}" style="--cc:${c.color}">${badge(it.tier && it.tier[c.id])}<small>${c.name}</small></span>`).join('')}</div>
-        </div></button>`).join('') || '<p class="dg-empty">Chưa có trang bị nào trong mục này.</p>';
+        </div></button>`).join('') || `<p class="dg-empty">${words.length
+          ? `Không tìm thấy trang bị nào khớp “${esc(state.q.trim())}”.` : 'Chưa có trang bị nào trong mục này.'}</p>`;
   }
 
   function render() {
@@ -81,11 +113,11 @@
     const cat = catOf(it.cat);
     $('sheet').innerHTML = `
       <button class="dg-x" data-close aria-label="Đóng">✕</button>
-      <div class="dg-art"><img src="img/${it.id}.jpg" alt="${esc(it.name)}">
+      <div class="dg-art">${artImg(it, it.name)}
         <div class="dg-art-cap"><span class="dg-chip">${esc(cat.name)}</span><h3>${esc(it.name)}</h3></div></div>
       <div class="dg-sheet-body">
         <section class="dg-blk"><h4>Kỹ năng thêm</h4>
-          <div class="dg-skill"><img src="img/${it.id}-skill.png" alt=""><b>${esc(it.skill.name)}</b></div>
+          <div class="dg-skill">${skillImg(it)}<b>${esc(it.skill.name)}</b></div>
           <p class="dg-desc clamp" id="desc">${fmtDesc(it.skill.desc)}</p>
           <button class="dg-more" id="more" hidden>Xem đầy đủ <i>▾</i></button></section>
         <section class="dg-blk"><h4>${esc(cat.ownLabel)} <small>· 1 sao</small></h4>
@@ -113,14 +145,16 @@
   }
 
   document.addEventListener('click', e => {
-    const t = e.target.closest('[data-cat],[data-cls],[data-item],[data-close]');
+    const t = e.target.closest('[data-cat],[data-cls],[data-item],[data-close],[data-sort]');
     if (!t) return;
+    if (t.dataset.sort) { state.sort = t.dataset.sort; return renderCards(); }
     if (t.dataset.close !== undefined) return closeItem();
     if (t.dataset.item) return openItem(t.dataset.item);
     if (t.dataset.cat) state.cat = t.dataset.cat;
     if (t.dataset.cls) state.cls = t.dataset.cls;
     render();
   });
+  $('q').addEventListener('input', e => { state.q = e.target.value; renderCards(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeItem(); });
   addEventListener('hashchange', () => { readHash(); render(); });
 

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/css/site.css?v=12">
-<link rel="stylesheet" href="css/danh-gia.css?v=4">
+<link rel="stylesheet" href="css/danh-gia.css?v=7">
 </head>
 <body class="z-home">
 <div class="z-bgfx"></div>
@@ -21,7 +21,7 @@
     <span class="z-kicker">Xếp hạng</span>
     <h1>Đánh Giá Trang Bị</h1>
     <p>Trang bị nào mạnh nhất cho hệ của bạn? Chọn loại trang bị và hệ phái để xem bảng xếp hạng từ <b>S+</b> đến <b>C</b>. Bấm vào trang bị để xem kỹ năng và hiệu ứng sở hữu.</p>
-    <div class="dg-demo" id="demo" hidden>Bản thử – xếp hạng đang là số liệu minh hoạ, chưa phải đánh giá chính thức</div>
+    <div class="dg-demo" id="demo" hidden>Xếp hạng do Zatan Gaming tự đánh giá từ trải nghiệm thực tế – mang tính tham khảo</div>
   </section>
 
   <!-- Loại trang bị -->
@@ -39,6 +39,16 @@
   <!-- Toàn bộ trang bị của tab, kèm hạng ở cả 8 hệ -->
   <section class="dg-all">
     <h2 class="dg-label">Tất cả <span id="allName"></span> · hạng theo từng hệ</h2>
+    <div class="dg-tools">
+      <label class="dg-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Tìm trang bị theo tên…" autocomplete="off" aria-label="Tìm trang bị theo tên">
+      </label>
+      <div class="dg-sort" id="sort" role="group" aria-label="Sắp xếp">
+        <button data-sort="new" class="on">Mới nhất</button><button data-sort="old">Cũ nhất</button><button data-sort="name">Tên A–Z</button>
+      </div>
+      <small class="dg-count" id="count"></small>
+    </div>
     <div class="dg-cards" id="cards"></div>
   </section>
   <p class="dg-updated" id="updated"></p>
@@ -53,7 +63,7 @@
 <footer class="z-footer"><div class="z-wrap"><span>© <span data-year></span> Zatan Gaming</span></div></footer>
 
 <script src="../../assets/js/site.js?v=15"></script>
-<script src="js/data.js?v=2"></script>
-<script src="js/app.js?v=4"></script>
+<script src="js/data.js?v=7"></script>
+<script src="js/app.js?v=7"></script>
 </body>
 </html>
