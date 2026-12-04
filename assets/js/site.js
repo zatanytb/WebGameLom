@@ -57,6 +57,16 @@ const SITE = {
       status: 'live',
     },
     {
+      id: 'thu-cuoi',
+      name: 'Tăng Cấp Thú Cưỡi',
+      desc: 'Tính số Dây Cót Vô Hạn cần để lên bậc/sao mục tiêu (30 bậc × 10 sao), kèm Buff HP/ATK/DEF và Né nhận được.',
+      href: 'tools/thu-cuoi/',
+      icon: '🐎',
+      color: ['#3ddc84', '#5cc8ff'],
+      tags: ['Tính Dây Cót', '30 bậc'],
+      status: 'live',
+    },
+    {
       id: 'tuoi-server',
       name: 'Tuổi Server',
       desc: 'Tra server mở ngày nào, đã mở bao lâu và các server đã gộp vào. Công cụ của lomguide.com, có hướng dẫn tiếng Việt.',
