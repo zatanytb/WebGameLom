@@ -5,6 +5,7 @@
 (() => {
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const jav = id => `<i class="jav"><img src="../../assets/img/job/${id}.webp" alt="" loading="lazy"></i>`; // ảnh nhân vật nam bậc cuối của hệ
   const fmtDesc = s => esc(s).replace(/(\d+(?:[.,]\d+)?\s?%|\d+(?:[.,]\d+)?\s?(?:lần|giây|s)\b)/g, '<b class="pb-num">$1</b>');
   const fold = s => String(s).replace(/[đĐ]/g, 'd').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const pct = v => (v >= 10 ? v.toFixed(1) : v >= 1 ? v.toFixed(2) : v.toFixed(3)).replace(/\.?0+$/, '').replace('.', ',') + '%';
@@ -203,7 +204,7 @@
   function renderTip(id) {
     if (!$('tgrid')) return;
     $('tgrid').innerHTML = PB_CLASSES.map(c => `<button data-cls="${c.id}" class="${c.id === state.cls ? 'on' : ''}" style="--cc:${c.color}">
-      <span><i></i>${c.name}</span>${tBadge(tierOf(c.id, id))}</button>`).join('');
+      <span>${jav(c.id)}${c.name}</span>${tBadge(tierOf(c.id, id))}</button>`).join('');
     const c = clsOf(state.cls), tip = (PB_TIPS[state.cls] || {})[id] || {};
     const own = (tip.lines || []).filter(e => PB_ENT[e]), lines = own.length ? own : linesOf(state.cls).slice(0, 8);
     const self = e => PET[id].e.some(([x]) => x === e);                 // dòng con này tự ra được; dòng khác lấy qua lai tạo
@@ -215,14 +216,14 @@
   }
   function renderRank() {
     const c = clsOf(state.cls), R = PB_RANK[state.cls] || {}, pets = R.pets || {}, lines = R.lines || {};
-    $('classes').innerHTML = PB_CLASSES.map(k => `<button class="${k.id === state.cls ? 'on' : ''}" data-cls="${k.id}" style="--cc:${k.color}"><i></i>${k.name}</button>`).join('');
+    $('classes').innerHTML = PB_CLASSES.map(k => `<button class="${k.id === state.cls ? 'on' : ''}" data-cls="${k.id}" style="--cc:${k.color}">${jav(k.id)}${k.name}</button>`).join('');
     const rated = new Set(PB_TIERS.flatMap(t => pets[t] || []));
     const rest = ORDER.filter(p => !rated.has(p.id));
     const tile = id => { const p = PET[id]; return p ? `<button class="pb-rtile" data-pet="${id}" title="${esc(p.n)}">${pic(p)}<span>${esc(p.n)}</span></button>` : ''; };
     const row = (t, inner) => `<div class="pb-row t-${tierKey(t)}"><div class="pb-tier">${t || '?'}</div><div class="pb-items">${inner}</div></div>`;
     $('board').style.setProperty('--cc', c.color);
     $('board').innerHTML = `
-      <header class="pb-board-h"><span><i></i>Thú Cưng Bay · <b>${c.name}</b></span>
+      <header class="pb-board-h"><span>${jav(c.id)}Thú Cưng Bay · <b>${c.name}</b></span>
         <small>${rated.size} / ${PB_PETS.length} đã xếp${PB_RANK_UPDATED ? ` · cập nhật ${esc(PB_RANK_UPDATED)}` : ''}</small></header>
       ${rated.size ? '' : `<p class="pb-soon">Bảng xếp hạng hệ ${c.name} đang được cập nhật – sắp có.</p>`}
       ${R.note ? `<p class="pb-tnote in">${esc(R.note)}</p>` : ''}

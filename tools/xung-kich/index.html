@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Event Xung Kích – mốc nhiệm vụ, thưởng vòng và thưởng xếp hạng theo cụm server · Zatan Gaming</title>
+<meta name="description" content="Tra đủ 12 event Xung Kích hạn giờ (Đeo Lưng, Cầu Nguyện, Thông Thần, Tướng Tinh…): 4 vòng nhiệm vụ, thưởng từng mốc, rương vòng và thưởng xếp hạng theo số lần gộp server. Tính nhanh tiêu bao nhiêu thì đạt mốc nào, nhận lại bao nhiêu.">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css?v=14">
+<link rel="stylesheet" href="css/xung-kich.css?v=1">
+</head>
+<body class="z-home">
+<div class="z-bgfx"></div>
+<div id="z-nav" data-root="../../" data-active="xung-kich"></div>
+
+<main class="z-wrap xk">
+  <section class="xk-hero">
+    <span class="z-kicker">Sự kiện hạn giờ</span>
+    <h1>Event Xung Kích</h1>
+    <p>Mốc nhiệm vụ 4 vòng, rương vòng và thưởng xếp hạng của từng event – đúng theo <b>số lần gộp server</b> của cụm bạn.</p>
+  </section>
+
+  <nav class="xk-tabs" id="tabs" aria-label="Chọn event"></nav>
+
+  <section class="xk-cluster">
+    <span class="xk-cl-lb">Cụm server của bạn</span>
+    <div class="xk-seg" id="tiers" role="radiogroup" aria-label="Số lần gộp server"></div>
+  </section>
+
+  <section class="xk-calc" id="calc"></section>
+
+  <section class="xk-sec">
+    <h2 class="xk-label">Nhiệm vụ xung kích <small id="taskSub"></small></h2>
+    <div class="xk-rounds" id="rounds"></div>
+  </section>
+
+  <section class="xk-sec">
+    <h2 class="xk-label">Thưởng xếp hạng <small id="rankSub"></small></h2>
+    <div class="xk-rank" id="rank"></div>
+  </section>
+
+  <p class="xk-foot">Số liệu lấy từ dữ liệu game. Ngày diễn ra event do server quyết định nên trang không ghi lịch.</p>
+</main>
+
+<footer class="z-footer"><div class="z-wrap"><span>© <span data-year></span> Zatan Gaming</span></div></footer>
+
+<script src="../../assets/js/site.js?v=30"></script>
+<script src="js/data.js?v=2"></script>
+<script src="js/app.js?v=3"></script>
+</body>
+</html>

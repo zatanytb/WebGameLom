@@ -88,6 +88,10 @@
   nav.tabs button .ic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:15px;background:rgba(255,255,255,.06)}
   nav.tabs button.on{color:#0b1128;background:linear-gradient(135deg,#ffffff,#c9d4ff);box-shadow:0 4px 16px rgba(139,155,255,.35)}
   nav.tabs button.on .ic{background:rgba(11,17,40,.1)}
+  /* huy hiệu nhánh cắt từ game: ảnh tròn có viền sẵn, bỏ ô nền */
+  nav.tabs button .ic:has(img){width:30px;height:30px;background:none;border-radius:50%;filter:saturate(.75) brightness(.9);transition:filter .18s}
+  nav.tabs button.on .ic:has(img),nav.tabs button:hover .ic:has(img){background:none;filter:none}
+  nav.tabs button .ic img{display:block;width:100%;height:100%}
   nav.tabs button .sub{font-size:11px;font-weight:600;opacity:.7;margin-left:2px}
   /* Tab hệ nổi ở giữa phía trên bảng cây */
   nav.tabs.floating{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:3;max-width:calc(100% - 28px);overflow-x:auto;scrollbar-width:none;
@@ -134,7 +138,11 @@
   /* ---------- Bảng cây ---------- */
   #board{position:relative;flex:1;min-height:480px;margin:0 20px 20px;overflow:hidden;border-radius:22px;border:1px solid var(--stroke);
     background:radial-gradient(circle at 50% 46%,#3546a0 0%,#22307a 34%,#151f55 72%,#0f1740 100%);box-shadow:inset 0 0 100px rgba(0,0,0,.35)}
-  #svg{width:100%;height:100%;display:block;touch-action:none;user-select:none;cursor:grab;font-family:var(--font)}
+  /* hình mờ huy hiệu nhánh đang chọn (biến --wm do app.js đặt) */
+  #board::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.4;
+    filter:drop-shadow(0 0 3px rgba(200,215,255,.9)) drop-shadow(0 0 14px rgba(120,150,255,.8));
+    background:var(--wm,none) center 52%/min(62%,62vh) no-repeat}
+  #svg{position:relative;width:100%;height:100%;display:block;touch-action:none;user-select:none;cursor:grab;font-family:var(--font)}
   #svg.panning{cursor:grabbing}
   .node .core{transition:filter .15s}
   .node:hover .core{filter:brightness(1.25)}
@@ -229,7 +237,7 @@
   .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,10px);background:rgba(20,28,62,.96);border:1px solid var(--stroke-hi);
     padding:10px 18px;border-radius:12px;font-weight:600;opacity:0;transition:all .25s;pointer-events:none;z-index:20;box-shadow:var(--shadow)}
   .toast.show{opacity:1;transform:translate(-50%,0)}
-  svg.xu{vertical-align:-4px;flex:none}
+  .xu{vertical-align:-6px;flex:none;object-fit:contain;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
 
   /* ---------- Chia sẻ build ---------- */
   .btn.share{background:rgba(92,200,255,.1);border-color:rgba(92,200,255,.35);color:#bfe9ff}
@@ -274,6 +282,7 @@
       font-size:11px;line-height:1.15;letter-spacing:-.1px;white-space:nowrap}
     nav.tabs.floating button .ic{width:20px;height:20px;border-radius:6px;font-size:12px}
     nav.tabs.floating button .ic svg{width:13px;height:13px}
+    nav.tabs.floating button .ic:has(img){width:24px;height:24px;border-radius:50%}
     #board .toolbar,#board .zoombtns{top:66px}
     #board .toolbar{left:8px} #board .zoombtns{right:8px}
     .chip{padding:6px 10px;font-size:12px}

@@ -227,8 +227,10 @@ function render(){
   renderTabs(); renderPlans(); renderXu(); applyView(); renderPop(); save();
 }
 function renderTabs(){
+  // hình mờ huy hiệu nhánh đang xem phía sau cây
+  document.getElementById('board').style.setProperty('--wm',`url("${new URL(`../../assets/img/job/wm-${TABS[st.tab].icon}.webp?v=2`,location.href).href}")`);
   document.getElementById('tabs').innerHTML=TABS.map((tb,i)=>{ const s=spentTab(i);
-    return `<button data-t="${i}" class="${i===st.tab?'on':''}"><span class="ic">${tb.icon}</span>${tb.name}${s?`<span class="sub">· ${fmt(s)}</span>`:''}</button>`; }).join('');
+    return `<button data-t="${i}" class="${i===st.tab?'on':''}"><span class="ic"><img src="../../assets/img/job/line-${tb.icon}.webp" alt="" aria-hidden="true"></span>${tb.name}${s?`<span class="sub">· ${fmt(s)}</span>`:''}</button>`; }).join('');
 }
 function renderXu(){
   const all=spentAll(), left=st.budget-all, fu=finalsUsed();

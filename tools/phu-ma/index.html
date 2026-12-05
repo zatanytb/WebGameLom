@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phụ Ma Thần Khí – giả lập đập Phù Thạch, dòng phụ, Tinh Hoa · Zatan Gaming</title>
+<meta name="description" content="Giả lập nâng cấp Phù Thạch Phụ Ma Thần Khí: ra dòng phụ, cường hóa ở Lv.4/8/12/16/20, Chất Ngăn Cản, Chất Khôi Phục, tỉ lệ từng dòng. Tính Tinh Hoa Phù Thạch, buff 6 ô và hiệu quả 7 bộ.">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css?v=14">
+<link rel="stylesheet" href="css/phu-ma.css?v=11">
+</head>
+<body class="z-home">
+<div class="z-bgfx"></div>
+<div id="z-nav" data-root="../../" data-active="phu-ma"></div>
+
+<main class="z-wrap pm">
+  <section class="pm-hero">
+    <span class="z-kicker">Thần Khí</span>
+    <h1>Phụ Ma Thần Khí</h1>
+    <p>Đập thử Phù Thạch như trong game: tới <b>Lv.4 / 8 / 12 / 16 / 20</b> ra dòng phụ mới hoặc cường hóa dòng đã có. Dùng thử Chất Ngăn Cản, Chất Khôi Phục và xem tỉ lệ từng dòng.</p>
+  </section>
+
+  <nav class="pm-tabs" id="tabs" role="tablist" aria-label="Chức năng">
+    <button data-tab="sim" role="tab">Giả lập đập</button>
+    <button data-tab="board" role="tab">Buff 6 ô</button>
+    <button data-tab="exp" role="tab">Tinh Hoa</button>
+    <button data-tab="rec" role="tab">Đề xuất</button>
+    <button data-tab="ref" role="tab">Tra cứu</button>
+  </nav>
+
+  <!-- ============ ĐỀ XUẤT THEO HỆ ============ -->
+  <section class="pm-pane" data-pane="rec" hidden>
+    <div class="pm-recs" id="recs"></div>
+    <p class="pm-note">Đề xuất do Zatan Gaming tự đánh giá từ trải nghiệm thực tế – mang tính tham khảo.</p>
+  </section>
+
+  <!-- ============ GIẢ LẬP ============ -->
+  <section class="pm-pane" data-pane="sim">
+    <div class="pm-pick">
+      <div class="pm-row"><span class="pm-lb">Phẩm</span><div class="pm-quals" id="simQ"></div></div>
+      <div class="pm-row pm-row2">
+        <label><span class="pm-lb">Vị trí</span><select id="simSlot"></select></label>
+        <label><span class="pm-lb">Chỉ số chính</span><select id="simMain"></select></label>
+        <label><span class="pm-lb">Bộ</span><select id="simSet"></select></label>
+      </div>
+      <div class="pm-own" id="own">
+        <h3 class="pm-ownh"><span>✦ Tạo theo ý muốn</span><small>Chọn cấp và dòng phụ – ví dụ tạo lại viên đang có trong game rồi đập tiếp</small></h3>
+        <div class="pm-ownbody">
+          <label class="pm-ownlv"><span class="pm-lb">Cấp</span><select id="ownLv"></select></label>
+          <div class="pm-ownrows" id="ownRows"></div>
+          <p class="pm-note" id="ownMsg"></p>
+          <button class="pm-btn pm-new" id="ownMake">Tạo viên này</button>
+        </div>
+      </div>
+      <button class="pm-btn pm-new" id="simNew">Tạo viên ngẫu nhiên</button>
+    </div>
+
+    <div class="pm-simgrid">
+      <div class="pm-card" id="gemCard"></div>
+      <div class="pm-side">
+        <div class="pm-box">
+          <h3 id="upTitle">Nâng cấp</h3>
+          <label class="pm-block"><span class="pm-lb"><img src="../../assets/img/item/1291.webp" alt="">Ngăn cản thuộc tính phụ</span><select id="blockSel"></select></label>
+          <div class="pm-odds" id="odds"></div>
+          <div class="pm-acts">
+            <button class="pm-btn pm-up" id="btnUp"></button>
+          </div>
+          <div class="pm-auto"><button class="pm-btn ghost" id="btnMax">Đập thẳng tới Lv.20</button></div>
+        </div>
+        <div class="pm-box pm-cost" id="cost"></div>
+      </div>
+    </div>
+
+    <div class="pm-box pm-mc">
+      <h3>Ước tính tỉ lệ <small>· từ viên đang có tới Lv.20, không ngăn cản / khôi phục</small></h3>
+      <div class="pm-mcrow">
+        <label><span class="pm-lb">Dòng muốn có</span><select id="mcLine"></select></label>
+        <label><span class="pm-lb">Được cường hóa ít nhất</span><select id="mcK"></select></label>
+        <button class="pm-btn" id="mcRun">Chạy 20.000 lần</button>
+      </div>
+      <div class="pm-mcout" id="mcOut"></div>
+    </div>
+
+    <div class="pm-box pm-log"><h3>Nhật ký</h3><ol id="log"></ol></div>
+
+    <!-- bảng xem trước khi tới mốc, như trong game -->
+    <div class="pm-pv" id="preview" hidden role="dialog" aria-modal="true" aria-labelledby="pvTitle">
+      <div class="pm-pvbox">
+        <h3 id="pvTitle">Xem trước tăng cấp</h3>
+        <div class="pm-pvbody" id="pvBody"></div>
+        <p class="pm-pvnote"><img src="../../assets/img/item/1290.webp" alt="">Chất Khôi Phục: <span id="pvUndoN"></span> · Khôi Phục thì ở lại cấp trước mốc, Tinh Hoa đã nạp không hoàn.</p>
+        <div class="pm-pvbtn">
+          <button class="pm-btn pm-undo" id="pvUndo">Khôi Phục</button>
+          <button class="pm-btn pm-up" id="pvOk">Xác định</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BUFF 6 Ô ============ -->
+  <section class="pm-pane" data-pane="board" hidden>
+    <div class="pm-boardgrid">
+      <div class="pm-wheelbox"><div class="pm-wheel" id="wheel"></div><p class="pm-note">Bấm vào viên trên bàn để chọn ô cần sửa.</p></div>
+      <div class="pm-box pm-total"><h3>Buff thuộc tính <small>· chỉ số chính</small></h3><div id="total"></div>
+        <h3 class="mt">Hiệu quả bộ</h3><div id="setFx"></div>
+        <p class="pm-note">Chưa cộng dòng phụ (mỗi viên mỗi khác). Bộ kích khi có 2 hoặc 4 viên cùng bộ.</p></div>
+    </div>
+    <div class="pm-slots" id="slots"></div>
+  </section>
+
+  <!-- ============ TINH HOA ============ -->
+  <section class="pm-pane" data-pane="exp" hidden>
+    <div class="pm-expgrid">
+      <div class="pm-box">
+        <h3>Tinh Hoa cần để nâng</h3>
+        <div class="pm-row"><span class="pm-lb">Phẩm</span><div class="pm-quals" id="expQ"></div></div>
+        <div class="pm-row pm-row2">
+          <label><span class="pm-lb">Từ cấp</span><select id="expFrom"></select></label>
+          <label><span class="pm-lb">Tới cấp</span><select id="expTo"></select></label>
+        </div>
+        <div class="pm-big" id="expOut"></div>
+      </div>
+      <div class="pm-box">
+        <h3>Phân tách viên này nhận lại</h3>
+        <div class="pm-big" id="decOut"></div>
+        <p class="pm-note">Phân tách viên Lv.11 trở lên bị trừ EXP đã nạp: Lv.11 trừ 10%, Lv.12 trừ 20%, Lv.13 trừ 30%, Lv.14 trở lên trừ 40%.</p>
+      </div>
+    </div>
+    <div class="pm-box"><h3>Bảng EXP từng cấp <small>· 1 Tinh Hoa = 1 EXP</small></h3><div class="pm-scroll" id="expTable"></div></div>
+  </section>
+
+  <!-- ============ TRA CỨU ============ -->
+  <section class="pm-pane" data-pane="ref" hidden>
+    <div class="pm-box"><h3>7 bộ Phù Thạch</h3><div class="pm-sets" id="refSets"></div></div>
+    <div class="pm-box"><h3>Dòng phụ <small id="refSub"></small></h3>
+      <div class="pm-seg" id="refPool"></div><div class="pm-scroll" id="refLines"></div>
+      <p class="pm-note">Mỗi lần tới mốc, game bốc 1 dòng trong cả nhóm (không có dòng trùng chỉ số chính), các dòng ngang tỉ lệ. Trúng dòng đã có → cường hóa; trúng dòng chưa có và viên còn dưới 4 dòng → ra dòng mới. Đủ 4 dòng thì chỉ bốc trong 4 dòng đó.</p></div>
+    <div class="pm-box"><h3>Chỉ số chính <small>· mỗi cấp cộng thêm đúng bằng Lv.1</small></h3><div class="pm-scroll" id="refMain"></div></div>
+  </section>
+
+  <p class="pm-foot">Số liệu lấy từ dữ liệu game. Giá trị dòng phụ mỗi lần ra / cường hóa được bốc ngẫu nhiên đều trong khoảng của game.</p>
+</main>
+
+<footer class="z-footer"><div class="z-wrap"><span>© <span data-year></span> Zatan Gaming</span></div></footer>
+
+<script src="../../assets/js/site.js?v=30"></script>
+<script src="js/data.js?v=2"></script>
+<script src="js/rec.js?v=4"></script>
+<script src="js/app.js?v=10"></script>
+</body>
+</html>

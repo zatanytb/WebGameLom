@@ -14,31 +14,20 @@
   const pctTxt = v => v.toFixed(1).replace('.', ',');
   const toInt = v => { const x = parseInt(v); return Number.isFinite(x) ? x : null; };
 
-  /* ---------- Icon vật phẩm (vẽ tay) ---------- */
+  /* ---------- Icon vật phẩm: ảnh cắt từ game (assets/img/item/<mã vật phẩm>.webp, cùng bộ với trang Event Xung Kích) ---------- */
+  const gi = (id, cls = 'tc-ic') => `<img class="${cls} gi" src="../../assets/img/item/${id}.webp" alt="" aria-hidden="true">`;
   const ICON = {
-    key: '<svg class="tc-ic key" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="6" cy="7" rx="4.3" ry="3.6"/><ellipse cx="6" cy="17" rx="4.3" ry="3.6"/><circle cx="9.5" cy="12" r="2.6"/><rect x="10" y="10.8" width="11" height="2.4" rx="1"/><rect x="18.5" y="8.6" width="3" height="6.8" rx="1"/></svg>',
-    ham: '<svg class="tc-ic ham" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3.5" width="12" height="7" rx="1.6" transform="rotate(-35 9 7)"/><rect x="10.3" y="9" width="2.6" height="13" rx="1.2" transform="rotate(-35 11.6 15.5)" class="h"/></svg>',
-    coin: '<svg class="tc-ic coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="6.6" class="r"/><path class="f" d="M15.5 6.5c-4 .6-6.6 3.8-7 8.6l-1 2.4 1.6-1.6c4.4-.3 6.4-4.4 6.4-9.4z"/></svg>',
-    gold: '<svg class="tc-ic gold" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="6.4" class="r"/><path class="s" d="M9.5 9.5c.6-1.3 4.4-1.6 4.9.3M14.5 14.5c-.6 1.3-4.4 1.6-4.9-.3"/></svg>',
-    ore: '<svg class="tc-ic ore" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15l3-7 6-3 6 2 3 6-2 6-7 2-7-2z"/><path class="l" d="M6 8l4 4 8-5M10 12l-1 9M10 12l11 1"/></svg>',
-    // vé tăng tốc 5 phút: vé cam nghiêng, mũi tên ">>" + "5min"
-    ticket: '<svg class="tc-tix" viewBox="0 0 44 28" aria-hidden="true"><defs><linearGradient id="tixg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0a24a"/><stop offset="1" stop-color="#c8641e"/></linearGradient></defs>'
-      + '<g transform="rotate(-8 22 14)"><path d="M4 5h36a2 2 0 0 1 2 2v4a3 3 0 0 0 0 6v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-4a3 3 0 0 0 0-6V7a2 2 0 0 1 2-2z" fill="url(#tixg)" stroke="#7a3a10" stroke-width="1.4"/>'
-      + '<path d="M7 9.5l4 4.5-4 4.5zM12 9.5l4 4.5-4 4.5z" fill="#ffe14d" stroke="#8a4a10" stroke-width=".8" stroke-linejoin="round"/>'
-      + '<text x="29.5" y="19.2" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="12" fill="#fff" stroke="#6b2f0c" stroke-width="2.2" paint-order="stroke">5<tspan font-size="7">min</tspan></text></g></svg>',
+    key: gi(1008),          // Dây Cót Vô Hạn
+    ham: gi(1017),          // Búa Thần Uy
+    coin: gi(1084),         // Xu Lông Vũ
+    gold: gi(1),            // Xu (Đèn Thần)
+    ore: gi(1007),          // Quặng
+    ticket: gi(1002, 'tc-tix'),   // Vé tăng tốc 5 phút
     clock: '<svg class="tc-ic clock" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path class="l" d="M12 6.5V12l3.8 2.4"/></svg>',
-    gem: '<svg class="tc-ic gem" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l5 6-10 12L2 9z"/><path class="l" d="M2 9h20M7 3l5 18M17 3l-5 18M7 3l-1.5 6M17 3l1.5 6"/></svg>',
-    // mảnh Đồng Hành: mảnh ghép
+    gem: gi(2),             // Kim Cương Hồng (trong game tên Đá Quý)
+    // mảnh Đồng Hành: mỗi pet có mảnh riêng nên giữ icon mảnh ghép vẽ tay
     frag: '<svg class="tc-ic frag" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4.2a2.6 2.6 0 1 1 5 0H18v4.2a2.6 2.6 0 1 1 0 5V21H4v-4.6a2.6 2.6 0 1 0 0-5z"/></svg>',
-    // Vé Đồng Hành
-    // Vé Đồng Hành (Phiếu thẻ đồng hành): vé hồng tím nghiêng, giữa có dấu chân trắng
-    pass: '<svg class="tc-tix pass" viewBox="0 0 44 28" aria-hidden="true"><defs><linearGradient id="passg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f45ad8"/><stop offset="1" stop-color="#a51c8f"/></linearGradient></defs>'
-      + '<g transform="rotate(-14 22 14)"><path d="M5 5h34a2 2 0 0 1 2 2v4a3 3 0 0 0 0 6v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4a3 3 0 0 0 0-6V7a2 2 0 0 1 2-2z" fill="url(#passg)" stroke="#5c0d52" stroke-width="1.4"/>'
-      + '<path d="M9 8.5v11M35 8.5v11" stroke="#ffd2f4" stroke-width="1" stroke-dasharray="1.6 1.6" opacity=".8"/>'
-      + '<ellipse cx="22" cy="14" rx="9" ry="7.6" fill="#ffe8fa" stroke="#c23aa9" stroke-width=".8"/>'
-      + '<g fill="#fff" stroke="#b02a98" stroke-width=".7"><path d="M22 12.6c2.3 0 4 1.9 4 3.4 0 1.3-1.2 1.6-2 1.4-.9-.2-1.3-.5-2-.5s-1.1.3-2 .5c-.8.2-2-.1-2-1.4 0-1.5 1.7-3.4 4-3.4z"/>'
-      + '<ellipse cx="17.6" cy="11.6" rx="1.3" ry="1.7" transform="rotate(-20 17.6 11.6)"/><ellipse cx="20.4" cy="9.6" rx="1.3" ry="1.8"/>'
-      + '<ellipse cx="23.6" cy="9.6" rx="1.3" ry="1.8"/><ellipse cx="26.4" cy="11.6" rx="1.3" ry="1.7" transform="rotate(20 26.4 11.6)"/></g></g></svg>',
+    pass: gi(1013, 'tc-tix pass'),   // Vé Đồng Hành
   };
 
   /* ---------- Cấu hình 3 loại ---------- */

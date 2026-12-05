@@ -31,7 +31,7 @@
   }
   function renderClasses() {
     $('classes').innerHTML = DG_CLASSES.map(c => `
-      <button class="${c.id === state.cls ? 'on' : ''}" data-cls="${c.id}" style="--cc:${c.color}"><i></i>${c.name}</button>`).join('');
+      <button class="${c.id === state.cls ? 'on' : ''}" data-cls="${c.id}" style="--cc:${c.color}">${jav(c.id)}${c.name}</button>`).join('');
   }
 
   // icon: false = chưa có ảnh kỹ năng → ô giữ chỗ;  art: false = chưa có ảnh lớn → dùng ảnh kỹ năng thay
@@ -59,11 +59,12 @@
       <div class="dg-items">${unrated.map(tile).join('')}</div></div>`);
     $('board').style.setProperty('--cc', cls.color);
     $('board').innerHTML = `
-      <header class="dg-board-h"><span><i></i>${esc(catOf(state.cat).name)} · <b>${esc(cls.name)}</b></span>
+      <header class="dg-board-h"><span>${jav(cls.id)}${esc(catOf(state.cat).name)} · <b>${esc(cls.name)}</b></span>
         <small>${list.length} trang bị</small></header>
       ${list.length ? rows.join('') : '<p class="dg-empty">Chưa có trang bị nào trong mục này.</p>'}`;
   }
 
+  const jav = id => `<i class="jav"><img src="../../assets/img/job/${id}.webp" alt="" loading="lazy"></i>`;
   const badge = t => t ? `<b class="dg-badge t-${tierKey(t)}">${t}</b>` : '<b class="dg-badge t-none">–</b>';
   // Món mới ra trước (theo release 'YYYY-MM-DD'); món không có ngày (món gốc) xuống cuối, giữ thứ tự sẵn có
   const today = new Date().toISOString().slice(0, 10);
@@ -122,7 +123,7 @@
           <div class="dg-ownbig"><span>${esc(it.own.stat)}</span><b>+${esc(it.own.value)}</b></div></section>
         <section class="dg-blk"><h4>Xếp hạng theo hệ</h4>
           <div class="dg-tiergrid">${DG_CLASSES.map(c => `<div class="${c.id === state.cls ? 'on' : ''}" style="--cc:${c.color}">
-            <span><i></i>${c.name}</span>${badge(it.tier && it.tier[c.id])}</div>`).join('')}</div></section>
+            <span>${jav(c.id)}${c.name}</span>${badge(it.tier && it.tier[c.id])}</div>`).join('')}</div></section>
         ${it.note ? `<section class="dg-blk"><h4>Nhận xét</h4><p class="dg-note">${esc(it.note)}</p></section>` : ''}
       </div>`;
     lastFocus = document.activeElement;

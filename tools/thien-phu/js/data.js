@@ -1,18 +1,12 @@
 /* ================== DỮ LIỆU ================== */
 const LS = 'thienphu_calc_v5';
-// mỗi icon có id gradient riêng (gradient nằm trong phần tử bị ẩn sẽ không hiển thị ở icon khác)
-let xuId=0;
-const XU_ICON = (s=18)=>{ const n=++xuId; return `<svg class="xu" viewBox="0 0 40 40" width="${s}" height="${s}" aria-hidden="true">
-  <defs><radialGradient id="xuG${n}" cx="40%" cy="35%"><stop offset="0" stop-color="#fff6c8"/><stop offset=".5" stop-color="#f2c23a"/><stop offset="1" stop-color="#b9780f"/></radialGradient>
-  <radialGradient id="xuB${n}" cx="40%" cy="35%"><stop offset="0" stop-color="#bff0ff"/><stop offset="1" stop-color="#2a7fd4"/></radialGradient></defs>
-  <path d="M24 3 C36 4 39 14 37 22 C33 14 28 10 22 9 Z" fill="#f4f7ff" stroke="#9fb0cc" stroke-width="1"/>
-  <circle cx="19" cy="22" r="15" fill="url(#xuG${n})" stroke="#8a5a08" stroke-width="1.5"/>
-  <circle cx="19" cy="22" r="10.5" fill="none" stroke="#fff3b8" stroke-width="1.5" stroke-dasharray="2 2.5"/>
-  <circle cx="19" cy="22" r="6" fill="url(#xuB${n})" stroke="#fff" stroke-width="1.5"/></svg>`; };
+// Xu Lông Vũ Thần: icon cắt từ game (assets/img/item/1085.webp, cùng bộ với trang Event Xung Kích)
+const XU_ICON = (s=18)=>`<img class="xu" src="../../assets/img/item/1085.webp" width="${Math.round(s*1.25)}" height="${Math.round(s*1.25)}" alt="" aria-hidden="true">`;
 
 const TABS = [
-  {name:'Cuồng Chiến', icon:'⚔'}, {name:'Thuật bắn cung', icon:'➶'},
-  {name:'Phép thuật', icon:'✺'},  {name:'Ngự Thú', icon:'❦'},
+  // icon = huy hiệu gốc của nhánh cắt từ game (assets/img/job/line-*.webp, genjobicons.py)
+  {name:'Cuồng Chiến', icon:'chien'}, {name:'Thuật bắn cung', icon:'cung'},
+  {name:'Phép thuật', icon:'phap'},  {name:'Ngự Thú', icon:'thu'},
 ];
 // 3 nhánh lớn: trái (vàng, bắt đầu HP) · trên (đỏ, DEF) · phải (xanh, ATK)
 const BRANCH_NAMES  = ['Nhánh Vàng','Nhánh Đỏ','Nhánh Xanh'];

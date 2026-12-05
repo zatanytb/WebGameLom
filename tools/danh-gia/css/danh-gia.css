@@ -34,6 +34,13 @@
 .dg-cls button:hover{color:var(--z-text);border-color:color-mix(in srgb,var(--cc) 50%,transparent)}
 .dg-cls button.on{color:#0b1128;background:var(--cc);border-color:transparent;box-shadow:0 8px 22px color-mix(in srgb,var(--cc) 45%,transparent)}
 .dg-cls button.on i{background:#0b1128;box-shadow:none}
+/* ảnh nhân vật của hệ thay cho chấm màu */
+.dg-cls button i.jav,.dg-board-h span i.jav,.dg-tiergrid i.jav{display:block;flex:none;width:28px;height:28px;margin:-6px 0;border-radius:50%;overflow:hidden;
+  background:#0b1128;box-shadow:0 0 0 1.5px var(--cc),0 0 10px color-mix(in srgb,var(--cc) 45%,transparent)}
+.dg-cls button.on i.jav{box-shadow:0 0 0 2px #0b1128}
+.dg-board-h span i.jav{width:30px;height:30px}
+.dg-tiergrid i.jav{width:24px;height:24px;margin:-4px 0}
+i.jav img{display:block;width:100%;height:100%;object-fit:cover}
 
 /* ---------- Bảng tier ---------- */
 .dg-board{max-width:1000px;margin:0 auto;border-radius:22px;overflow:hidden;background:var(--z-surface);
@@ -170,6 +177,7 @@ html.dg-lock{overflow:hidden}
   .dg-cls{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
   .dg-cls button{flex-direction:column;gap:4px;padding:8px 2px 7px;font-size:11.5px;line-height:1.15;border-radius:11px;letter-spacing:-.1px}
   .dg-cls button i{width:7px;height:7px}
+  .dg-cls button i.jav{width:26px;height:26px;margin:0}
   .dg-board{border-radius:18px;margin:0 -8px}
   .dg-board-h{padding:11px 14px}
   .dg-board-h span{gap:8px;font-size:13.5px}
