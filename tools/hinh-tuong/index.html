@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hình Tượng – Thời trang, Danh hiệu, Khung đại diện · Zatan Gaming</title>
+<meta name="description" content="Xem toàn bộ Thời trang (kèm chỉ số sở hữu theo sao), Danh hiệu và Khung đại diện trong game, cùng cách nhận từng món.">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css?v=14">
+<link rel="stylesheet" href="css/hinh-tuong.css?v=1">
+</head>
+<body class="z-home">
+<div class="z-bgfx"></div>
+<div id="z-nav" data-root="../../" data-active="hinh-tuong"></div>
+
+<main class="z-wrap ht">
+  <section class="ht-hero">
+    <span class="z-kicker">Ngoại hình</span>
+    <h1>Hình Tượng</h1>
+    <p>Toàn bộ <b>Thời trang</b>, <b>Danh hiệu</b> và <b>Khung</b> đại diện trong game. Thời trang có <b>chỉ số sở hữu</b> tăng theo sao; Danh hiệu và Khung chỉ để trang trí.</p>
+  </section>
+
+  <nav class="ht-tabs" id="tabs" role="tablist" aria-label="Loại">
+    <button data-tab="tt" role="tab">Thời trang <small id="nTt"></small></button>
+    <button data-tab="dh" role="tab">Danh hiệu <small id="nDh"></small></button>
+    <button data-tab="kh" role="tab">Khung <small id="nKh"></small></button>
+  </nav>
+
+  <div class="ht-bar">
+    <input id="q" type="search" placeholder="Tìm theo tên hoặc cách nhận…" autocomplete="off" aria-label="Tìm">
+    <div class="ht-seg" id="statSeg" hidden></div>
+  </div>
+
+  <section class="ht-grid" id="grid" aria-live="polite"></section>
+  <p class="ht-empty" id="empty" hidden>Không tìm thấy món nào.</p>
+
+  <p class="ht-foot">Hình, tên, cách nhận và chỉ số lấy từ dữ liệu game. Chỉ số sở hữu Thời trang: kích hoạt được sao 1, mỗi sao cộng thêm, tối đa sao 10.</p>
+</main>
+
+<footer class="z-footer"><div class="z-wrap"><span>© <span data-year></span> Zatan Gaming</span></div></footer>
+
+<script src="../../assets/js/site.js?v=31"></script>
+<script src="js/data.js?v=1"></script>
+<script src="js/app.js?v=1"></script>
+</body>
+</html>

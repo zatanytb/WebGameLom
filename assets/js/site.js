@@ -95,6 +95,17 @@ const SITE = {
       status: 'live',
     },
     {
+      id: 'hinh-tuong',
+      name: 'Hình Tượng',
+      desc: 'Toàn bộ Thời trang (kèm chỉ số sở hữu theo sao), Danh hiệu và Khung đại diện trong game, cùng cách nhận từng món.',
+      href: 'tools/hinh-tuong/',
+      icon: '👑',
+      img: 'assets/img/tools/hinh-tuong.webp',
+      color: ['#ffb38a', '#ff6fa8'],
+      tags: ['Thời trang', 'Danh hiệu', 'Khung'],
+      status: 'live',
+    },
+    {
       id: 'tuoi-server',
       name: 'Tuổi Server',
       desc: 'Tra server mở ngày nào, đã mở bao lâu và các server đã gộp vào. Công cụ của lomguide.com, có hướng dẫn tiếng Việt.',
