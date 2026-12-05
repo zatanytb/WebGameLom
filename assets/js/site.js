@@ -106,6 +106,17 @@ const SITE = {
       status: 'live',
     },
     {
+      id: 'bi-bao',
+      name: 'Bí Bảo',
+      desc: 'Thư viện 77 Bí Bảo với chỉ số theo cấp và sao, 14 bộ cùng kỹ năng bộ, tính Hồn Băng Tâm, mảnh, đạo cụ thức tỉnh cần để nâng cấp và tỉ lệ Tầm Bảo Đồ.',
+      href: 'tools/bi-bao/',
+      icon: '🏺',
+      img: 'assets/img/tools/bi-bao.webp',
+      color: ['#ffd27a', '#ff8a3d'],
+      tags: ['Thư viện', 'Bộ', 'Tính nâng cấp', 'Tầm Bảo Đồ'],
+      status: 'live',
+    },
+    {
       id: 'tuoi-server',
       name: 'Tuổi Server',
       desc: 'Tra server mở ngày nào, đã mở bao lâu và các server đã gộp vào. Công cụ của lomguide.com, có hướng dẫn tiếng Việt.',

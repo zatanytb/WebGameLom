@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bí Bảo – thư viện, bộ, tính nâng cấp, tỉ lệ Tầm Bảo Đồ · Zatan Gaming</title>
+<meta name="description" content="Thư viện 77 Bí Bảo: chỉ số theo cấp và sao, 14 bộ và kỹ năng bộ, tính Hồn Băng Tâm, mảnh và đạo cụ thức tỉnh cần để nâng cấp, tỉ lệ Tầm Bảo Đồ.">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css?v=14">
+<link rel="stylesheet" href="css/bi-bao.css?v=2">
+</head>
+<body class="z-home">
+<div class="z-bgfx"></div>
+<div id="z-nav" data-root="../../" data-active="bi-bao"></div>
+
+<main class="z-wrap bb">
+  <section class="bb-hero">
+    <span class="z-kicker">Sưu tầm</span>
+    <h1>Bí Bảo</h1>
+    <p>Thư viện <b>77 Bí Bảo</b> với chỉ số theo cấp và sao, <b>14 bộ</b> cùng kỹ năng bộ, tính nguyên liệu cần để nâng cấp / tăng sao / thức tỉnh và tỉ lệ <b>Tầm Bảo Đồ</b>.</p>
+  </section>
+
+  <nav class="bb-tabs" id="tabs" role="tablist" aria-label="Chức năng">
+    <button data-tab="lib" role="tab">Thư viện</button>
+    <button data-tab="set" role="tab">Bộ</button>
+    <button data-tab="calc" role="tab">Tính nâng cấp</button>
+    <button data-tab="draw" role="tab">Tầm Bảo Đồ</button>
+  </nav>
+
+  <!-- ============ THƯ VIỆN ============ -->
+  <section class="bb-pane" data-pane="lib">
+    <div class="bb-bar">
+      <input id="q" type="search" placeholder="Tìm Bí Bảo hoặc bộ…" autocomplete="off" aria-label="Tìm">
+      <div class="bb-seg" id="qualSeg"></div>
+    </div>
+    <div id="lib"></div>
+  </section>
+
+  <!-- ============ BỘ ============ -->
+  <section class="bb-pane" data-pane="set" hidden>
+    <div class="bb-sets" id="sets"></div>
+    <p class="bb-note">Cấp bộ tăng theo sao của cả 3 Bí Bảo trong bộ (cần sở hữu đủ 3 món đạt số sao yêu cầu). Mỗi lúc chỉ trang bị được 1 kỹ năng bộ.</p>
+  </section>
+
+  <!-- ============ TÍNH NÂNG CẤP ============ -->
+  <section class="bb-pane" data-pane="calc" hidden>
+    <div class="bb-box bb-pick">
+      <label class="bb-pj"><span class="bb-lb">Bí Bảo</span><select id="cJ"></select></label>
+      <div class="bb-pr">
+        <label><span class="bb-lb">Cấp hiện tại</span><select id="cLv0"></select></label>
+        <label><span class="bb-lb">Cấp muốn lên</span><select id="cLv1"></select></label>
+        <label><span class="bb-lb">Sao hiện tại</span><select id="cS0"></select></label>
+        <label><span class="bb-lb">Sao muốn lên</span><select id="cS1"></select></label>
+      </div>
+    </div>
+    <div class="bb-calc">
+      <div class="bb-box" id="cHead"></div>
+      <div class="bb-box"><h3>Nguyên liệu cần</h3><div id="cNeed"></div></div>
+      <div class="bb-box"><h3>Chỉ số</h3><div id="cStat"></div></div>
+    </div>
+    <div class="bb-box"><h3>Chi tiết từng sao <small id="cStarSub"></small></h3><div class="bb-scroll" id="cStars"></div></div>
+  </section>
+
+  <!-- ============ TẦM BẢO ĐỒ ============ -->
+  <section class="bb-pane" data-pane="draw" hidden>
+    <div class="bb-draws" id="draws"></div>
+    <p class="bb-note">Tỉ lệ tính từ trọng số trong dữ liệu game. "Trung bình" là kỳ vọng thống kê, thực tế có thể may hoặc xui hơn. Khi nhận Bí Bảo nguyên, game tự đổi thành mảnh của Bí Bảo đó; mảnh Bí Bảo đã 5 sao trở lên tự đổi thành đạo cụ thức tỉnh cùng phẩm.</p>
+  </section>
+
+  <!-- chi tiết 1 Bí Bảo -->
+  <div class="bb-modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="bb-mbox" id="mBox"></div>
+  </div>
+
+  <p class="bb-foot">Số liệu lấy từ dữ liệu game. Hiệu quả cơ bản tăng theo sao; hiệu quả bị động = phần cộng dồn theo cấp + phần cộng dồn theo sao.</p>
+</main>
+
+<footer class="z-footer"><div class="z-wrap"><span>© <span data-year></span> Zatan Gaming</span></div></footer>
+
+<script src="../../assets/js/site.js?v=32"></script>
+<script src="js/data.js?v=2"></script>
+<script src="js/app.js?v=2"></script>
+</body>
+</html>
