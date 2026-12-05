@@ -1,8 +1,9 @@
 /* =====================================================================
    Phụ Ma Thần Khí – dữ liệu: js/data.js (PM, tự sinh từ game bằng genphuma.py)
    Cơ chế dòng phụ (theo chữ trong game + người chơi xác nhận):
-   - Tới Lv.4/8/12/16/20: bốc 1 dòng trong cả nhóm (bỏ dòng trùng chỉ số chính), các dòng ngang trọng số.
-     Trúng dòng đã có → cường hóa; trúng dòng chưa có (viên < 4 dòng) → ra dòng mới. Đủ 4 dòng → chỉ bốc trong 4 dòng.
+   - Tới Lv.4/8/12/16/20, viên < 4 dòng: NEW_RATE (50%) ra dòng mới (bốc đều trong các dòng chưa có, bỏ dòng trùng chỉ số chính),
+     còn lại cường hóa 1 dòng đang có (chia đều). Đủ 4 dòng → mỗi dòng 25%.
+     NEW_RATE không có trong file game: người chơi đo 21 lần nâng viên 3 dòng → 10 lần ra dòng mới (2026-12-05).
    - Chất Ngăn Cản: 1 dòng (đã có hoặc chưa nhận) về tỉ lệ 0 ở lần đó. Chất Khôi Phục: quay lại trước lần nâng, không hoàn Tinh Hoa.
    ===================================================================== */
 (() => {
@@ -132,12 +133,16 @@
   $('simSet').onchange = () => { sim.set = +$('simSet').value; store.set('pm-sim', sim); if (gem) { gem.set = sim.set; renderSim(); } };
   $('simNew').onclick = () => newGem();
 
-  // dòng có thể bốc ở lần nâng tới (đã bỏ dòng bị ngăn cản)
+  // tỉ lệ ra dòng mới khi viên chưa đủ 4 dòng – đo trong game (10/21 lần với viên 3 dòng), không có trong file game
+  const NEW_RATE = 0.5;
+  // dòng có thể bốc ở lần nâng tới (đã bỏ dòng bị ngăn cản); w = xác suất trúng dòng đó
   function candidates(g, blocked) {
-    const has = new Map(g.subs.map(s => [s.a, s]));
+    const has = new Set(g.subs.map(s => s.a)), nb = p => String(p.a) !== String(blocked);
     const pool = poolOf(g.q).filter(p => p.a !== g.main);
-    const list = g.subs.length < 4 ? pool : pool.filter(p => has.has(p.a));
-    return list.filter(p => String(p.a) !== String(blocked));
+    const olds = pool.filter(p => has.has(p.a) && nb(p));
+    const news = g.subs.length < 4 ? pool.filter(p => !has.has(p.a) && nb(p)) : [];
+    const newShare = !news.length ? 0 : !olds.length ? 1 : NEW_RATE;
+    return [...olds.map(p => ({ ...p, w: (1 - newShare) / olds.length })), ...news.map(p => ({ ...p, w: newShare / news.length }))];
   }
   function rollNew(g) {
     const cnt = ri(...QBY[g.q].init);
@@ -199,7 +204,7 @@
     const newW = cand.filter(p => !has.has(p.a)).reduce((s, x) => s + x.w, 0);
     $('odds').innerHTML = done ? '' : `<div class="pm-oh">Tỉ lệ lần này</div>
       ${g.subs.map(s => { const c = cand.find(p => p.a === s.a); return `<div class="pm-od ${c ? '' : 'off'}"><span>Cường hóa ${esc(aName(s.a))}</span><b>${c ? pct(c.w) : '0% (ngăn cản)'}</b></div>`; }).join('')}
-      ${g.subs.length < 4 ? `<div class="pm-od new"><span>Ra dòng mới <small>(${cand.length - g.subs.filter(s => cand.some(c => c.a === s.a)).length} dòng, mỗi dòng ${pct(cand[0]?.w || 0)})</small></span><b>${pct(newW)}</b></div>` : ''}`;
+      ${g.subs.length < 4 ? `<div class="pm-od new"><span>Ra dòng mới <small>(${cand.filter(p => !has.has(p.a)).length} dòng có thể ra, mỗi dòng ${pct(cand.find(p => !has.has(p.a))?.w || 0)})</small></span><b>${pct(newW)}</b></div>` : ''}`;
     $('btnUp').disabled = done;
     $('btnUp').innerHTML = done ? 'Đã Lv.20' : `Nâng tới Lv.${to} ${essIcon}<b>${n(cost)}</b>${block ? ` + <img class="pm-ess" src="${ITEM}1291.webp" alt="">1` : ''}`;
     $('btnMax').disabled = done;
