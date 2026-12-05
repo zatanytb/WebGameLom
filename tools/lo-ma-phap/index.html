@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lò Ma Pháp – tính Đá Ma Năng, Tinh Thể Thần Lực, truyền năng & đột phá · Zatan Gaming</title>
+<meta name="description" content="Tính Đá Ma Năng cần để truyền năng và Tinh Thể Thần Lực để đột phá Lò Ma Pháp. Xem với số đang có lên được tới bậc nào, chỉ số Phá Giáp, Chống Đỡ, Cổ Vũ, Kháng Đồng Hành ở từng bậc.">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css?v=16">
+<link rel="stylesheet" href="css/lo-ma-phap.css?v=2">
+</head>
+<body class="z-home">
+<div class="z-bgfx"></div>
+<div id="z-nav" data-root="../../" data-active="lo-ma-phap"></div>
+
+<main class="z-wrap tt">
+  <section class="tt-hero">
+    <span class="z-kicker">Trang Bị</span>
+    <h1>Lò Ma Pháp</h1>
+    <p>Tính <b>Đá Ma Năng</b> để truyền năng và <b>Tinh Thể Thần Lực</b> để đột phá, xem với số đang có thì lên được tới đâu, cùng chỉ số nhận được ở mỗi bậc.</p>
+  </section>
+
+  <div class="tt-box">
+    <h3>Hiện tại</h3>
+    <div class="tt-form lm-form">
+      <label><span>Bậc đột phá</span><input type="number" id="cS" min="0"></label>
+      <label><span>Cấp truyền năng (thấp nhất)</span><input type="number" id="cL" min="0"></label>
+      <label><span>Số vị trí đã lên cấp kế (0–9)</span><input type="number" id="cK" min="0" max="9"></label>
+      <label><span>Đá Ma Năng đang có</span><input type="text" id="hStone" inputmode="decimal" placeholder="0"></label>
+      <label><span>Tinh Thể Thần Lực đang có</span><input type="text" id="hCrystal" inputmode="decimal" placeholder="0"></label>
+    </div>
+    <p class="lm-hint" id="cHint"></p>
+  </div>
+
+  <div class="tt-calc">
+    <div class="tt-box">
+      <h3>Với số đang có lên được tới đâu?</h3>
+      <div id="reach"></div>
+    </div>
+    <div class="tt-box">
+      <h3>Muốn lên tới</h3>
+      <div class="tt-form lm-form2">
+        <label><span>Bậc mục tiêu</span><input type="number" id="tS" min="0"></label>
+        <label><span>Cấp truyền năng mục tiêu</span><input type="number" id="tL" min="0"></label>
+      </div>
+      <div id="need"></div>
+    </div>
+  </div>
+
+  <div class="tt-box">
+    <h3>Chỉ số nhận được</h3>
+    <div id="stats"></div>
+  </div>
+
+  <div class="tt-box">
+    <h3>Bảng các bậc đột phá <small class="lm-sub">bấm 1 dòng để chọn làm mục tiêu</small></h3>
+    <div class="lm-scroll"><table class="tt-tbl lm-tbl" id="stageTbl"></table></div>
+  </div>
+
+  <details class="tt-box lm-det">
+    <summary><h3>Bảng từng cấp truyền năng</h3></summary>
+    <div class="lm-scroll"><table class="tt-tbl lm-tbl" id="lvTbl"></table></div>
+  </details>
+
+  <details class="tt-box lm-det">
+    <summary><h3>Luật trong game</h3></summary>
+    <p class="lm-rules" id="rules"></p>
+  </details>
+
+  <p class="tt-foot">Số liệu lấy từ dữ liệu game. Số bạn nhập được lưu trong trình duyệt này.</p>
+</main>
+
+<footer class="z-footer"><div class="z-wrap"><span>© <span data-year></span> Zatan Gaming</span></div></footer>
+
+<script src="../../assets/js/site.js?v=34"></script>
+<script src="js/data.js?v=1"></script>
+<script src="js/app.js?v=2"></script>
+</body>
+</html>
