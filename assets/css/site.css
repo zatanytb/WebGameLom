@@ -33,7 +33,7 @@ button,a,[role=button]{-webkit-tap-highlight-color:transparent}
 .z-drop{position:relative}
 .z-menu{position:absolute;top:calc(100% + 8px);left:0;min-width:280px;padding:8px;border-radius:16px;display:none;
   background:rgba(14,20,46,.97);border:1px solid var(--z-stroke-hi);box-shadow:0 20px 50px rgba(0,0,0,.55)}
-.z-drop:hover .z-menu,.z-drop.show .z-menu{display:block}
+.z-drop:hover .z-menu,.z-drop.show .z-menu{display:block;max-height:calc(100vh - 90px);overflow-y:auto;overscroll-behavior:contain}
 .z-drop::after{content:"";position:absolute;left:0;right:0;top:100%;height:10px}
 .z-menu a,.z-menu .soon{display:flex;align-items:center;gap:12px;padding:10px;border-radius:12px;color:var(--z-text);text-decoration:none}
 .z-menu a:hover,.z-menu a.on{background:rgba(255,255,255,.06)}
@@ -48,7 +48,17 @@ button,a,[role=button]{-webkit-tap-highlight-color:transparent}
   .z-burger{display:block}
   .z-links{display:none;width:100%;flex-direction:column;align-items:stretch;padding-top:6px}
   .z-nav.open .z-links{display:flex}
-  .z-menu{position:static;display:block;box-shadow:none;margin-top:4px}
+  /* menu mở trên điện thoại: cuộn được, công cụ xếp 2 cột gọn (chỉ icon + tên) */
+  .z-nav.open .z-links{max-height:calc(100vh - 64px);overflow-y:auto;overscroll-behavior:contain;padding-bottom:10px}
+  .z-menu,.z-drop:hover .z-menu,.z-drop.show .z-menu{position:static;display:grid;grid-template-columns:1fr 1fr;gap:4px;min-width:0;max-height:none;overflow:visible;
+    box-shadow:none;margin-top:4px;padding:6px}
+  .z-drop::after{display:none}
+  .z-menu a,.z-menu .soon{gap:8px;padding:7px;border-radius:10px;min-width:0}
+  .z-menu i.img,.z-menu i{width:30px;height:30px;border-radius:9px}
+  .z-menu span{min-width:0}
+  .z-menu b{font-size:12.5px;line-height:1.25}
+  .z-menu small{display:none}
+  .z-menu .soon{display:none}
   .z-pill{margin-left:0}
 }
 
@@ -168,7 +178,7 @@ a.z-card:hover::before{opacity:1}
 .z-footer{border-top:1px solid var(--z-stroke);padding:28px 0;color:var(--z-muted);font-size:14px}
 .z-footer .z-wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .z-footer .z-brand{font-size:15px}
-.z-footer nav{display:flex;gap:18px}
+.z-footer nav{display:flex;flex-wrap:wrap;gap:8px 18px;min-width:0}
 .z-footer nav a{text-decoration:none;color:var(--z-muted)}
 .z-footer nav a:hover{color:var(--z-text)}
 

@@ -117,6 +117,17 @@ const SITE = {
       status: 'live',
     },
     {
+      id: 'tuong-tinh',
+      name: 'Tướng Tinh',
+      desc: 'Thư viện 35 Tướng Tinh: số mảnh cần để lên từng sao, thuộc tính sở hữu và % kỹ năng Chủ Chiến, Phụ Chiến, Phát Triển ở mỗi cấp sao.',
+      href: 'tools/tuong-tinh/',
+      icon: '🃏',
+      img: 'assets/img/tools/tuong-tinh.webp',
+      color: ['#b9c4ff', '#ff7ac8'],
+      tags: ['Thư viện', 'Mảnh lên sao', 'Kỹ năng theo sao'],
+      status: 'live',
+    },
+    {
       id: 'tuoi-server',
       name: 'Tuổi Server',
       desc: 'Tra server mở ngày nào, đã mở bao lâu và các server đã gộp vào. Công cụ của lomguide.com, có hướng dẫn tiếng Việt.',
