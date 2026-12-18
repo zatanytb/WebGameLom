@@ -17,6 +17,17 @@ const SITE = {
   //  - cloudflareToken: token lấy ở Cloudflare → Web Analytics
   analytics: { goatcounter: 'zatangaming', cloudflareToken: '' },   // xem số liệu: https://zatangaming.goatcounter.com
   tools: [
+    // App trả phí ở tên miền riêng (href là địa chỉ đầy đủ)
+    {
+      id: 'mo-phong-pvp',
+      name: 'Mô Phỏng PVP (Trả Phí)',
+      desc: 'Mô phỏng trận PvP, Boss và Hội Võ 2v2 để biết tỉ lệ thắng, xem lại diễn biến trận và dò đồ tìm bộ trang bị hợp hơn. Cần đăng nhập và mua gói theo tháng.',
+      href: 'https://app.zatangaming.com/',
+      icon: '⚔️',
+      color: ['#ffd35a', '#ff5f6d'],
+      tags: ['Tỉ lệ thắng', 'Dò đồ', 'Hội Võ 2v2'],
+      status: 'live',
+    },
     {
       id: 'thien-phu',
       name: 'Thiên Phú',
@@ -201,6 +212,9 @@ const toolIc = (t, root, cls) => t.img
   ? `<i class="${cls} img"><img src="${root}${t.img}" alt="" loading="lazy"></i>`
   : `<i class="${cls}" style="background:linear-gradient(135deg,${t.color[0]},${t.color[1]})">${t.icon}</i>`;
 
+/* Link công cụ: địa chỉ đầy đủ (https://…) thì giữ nguyên, còn lại tính từ thư mục gốc */
+const toolHref = (t, root) => /^https?:/.test(t.href) ? t.href : root + t.href;
+
 /* Vẽ menu vào <div id="z-nav" data-root="đường dẫn về gốc" data-active="id trang"> */
 function renderSiteNav() {
   const el = document.getElementById('z-nav');
@@ -218,11 +232,11 @@ function renderSiteNav() {
         <button>Công cụ ${ICONS.chevron}</button>
         <div class="z-menu">
           ${SITE.tools.map(t => t.status === 'live'
-            ? `<a href="${root}${t.href}" class="${t.id === active ? 'on' : ''}">${toolIc(t, root, '')}<span><b>${t.name}</b><small>${t.tags.join(' · ')}</small></span></a>`
+            ? `<a href="${toolHref(t, root)}" class="${t.id === active ? 'on' : ''}">${toolIc(t, root, '')}<span><b>${t.name}</b><small>${t.tags.join(' · ')}</small></span></a>`
             : `<div class="soon">${toolIc(t, root, '')}<span><b>${t.name}</b><small>Sắp ra mắt</small></span></div>`).join('')}
         </div>
       </div>
-      ${SITE.tools.filter(t => t.nav && t.status === 'live').map(t => `<a href="${root}${t.href}" class="${t.id === active ? 'on' : ''}">${t.name}</a>`).join('')}
+      ${SITE.tools.filter(t => t.nav && t.status === 'live').map(t => `<a href="${toolHref(t, root)}" class="${t.id === active ? 'on' : ''}">${t.name}</a>`).join('')}
       <a href="${root || './'}#cong-dong">Cộng đồng</a>
       <a class="z-pill zalo" href="${SITE.zalo}" target="_blank" rel="noopener">${ICONS.zalo}Zalo</a>
       <a class="z-pill yt" href="${SITE.youtube}" target="_blank" rel="noopener">${ICONS.youtube}YouTube</a>
@@ -246,7 +260,7 @@ function renderToolCards() {
       <div class="z-tags">${t.tags.map(x => `<span>${x}</span>`).join('')}</div>
       <div class="z-card-go">${t.status === 'live' ? 'Mở công cụ →' : 'Sắp ra mắt'}</div>`;
     return t.status === 'live'
-      ? `<a class="z-card" href="${root}${t.href}" style="--c1:${t.color[0]};--c2:${t.color[1]}">${inner}</a>`
+      ? `<a class="z-card" href="${toolHref(t, root)}" style="--c1:${t.color[0]};--c2:${t.color[1]}">${inner}</a>`
       : `<div class="z-card soon" style="--c1:${t.color[0]};--c2:${t.color[1]}">${inner}</div>`;
   }).join('');
 }
